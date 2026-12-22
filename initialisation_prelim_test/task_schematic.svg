@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="935" viewBox="0 0 1240 935" font-family="Inter, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#1c5cab"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#c53030"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2a"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b68"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d4f"/></marker>
+<marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#7a5c3e"/></marker>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#6b6b68" stroke-width="2"/></pattern></defs>
+<text x="24" y="36" font-size="20" fill="#2b2b2a" text-anchor="start" font-weight="700">Initialisation prelim test: pushed stick with an elastic wall</text>
+<text x="24" y="58" font-size="12.5" fill="#6b6b68" text-anchor="start" font-weight="400">One Map-STDP network (model v4, flow, dynamic regime) trains through three phases in order; W is saved along the way and each network is tested frozen on unseen phases.</text>
+<circle cx="35" cy="95" r="11" fill="#2b2b2a"/>
+<text x="35" y="99" font-size="12" fill="#fcfcfb" text-anchor="middle" font-weight="700">A</text>
+<text x="54" y="100" font-size="16" fill="#2b2b2a" text-anchor="start" font-weight="600">The environment (one phase shown: R, wall on)</text>
+<line x1="40" y1="420" x2="470" y2="420" stroke="#2b2b2a" stroke-width="2"/><rect x="40" y="420" width="430" height="10" fill="url(#hatch)"/>
+<path d="M250,420 L228.7,176.9 A244,244 0 0,1 250.0,176.0 Z" fill="#2f7d4f" fill-opacity="0.22" stroke="#2f7d4f"/>
+<text x="218.7339987695714" y="296.9284936656141" font-size="11" fill="#2f7d4f" text-anchor="end" font-weight="600">±5° band</text>
+<rect x="250" y="150" width="10" height="270" fill="url(#hatch)" stroke="#6b6b68"/>
+<text x="266" y="165" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">elastic wall at x = 0</text>
+<text x="266" y="179" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">(exactly vertical): θ → −θ, ω → −ω</text>
+<line x1="250" y1="420" x2="61.6" y2="288.1" stroke="#2b2b2a" stroke-width="8" stroke-linecap="round"/>
+<line x1="250" y1="420" x2="240.0" y2="190.2" stroke="#2b2b2a" stroke-width="6" stroke-linecap="round" opacity="0.18" stroke-dasharray="7 6"/>
+<circle cx="250" cy="420" r="7" fill="#fcfcfb" stroke="#2b2b2a" stroke-width="2"/>
+<text x="266" y="446" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">fixed pivot (x = 0)</text>
+<path d="M250.0,358.0 A62,62 0 0,0 199.2,384.4" fill="none" stroke="#6b6b68" stroke-width="1.5"/>
+<text x="210" y="354" font-size="11" fill="#6b6b68" text-anchor="middle" font-weight="400">θ &lt; 0</text>
+<line x1="98.7" y1="358.0" x2="114.2" y2="335.9" stroke="#1c5cab" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="77.7" y1="365.3" x2="103.5" y2="328.4" stroke="#1c5cab" stroke-width="3" marker-end="url(#ab)"/>
+<line x1="55.6" y1="374.2" x2="92.9" y2="321.0" stroke="#1c5cab" stroke-width="4.5" marker-end="url(#ab)"/>
+<circle cx="108.7" cy="321.1" r="5" fill="#fcfcfb" stroke="#1c5cab" stroke-width="2"/>
+<text x="40" y="212" font-size="11" fill="#1c5cab" text-anchor="start" font-weight="400">push ⟂ at ¾ length:</text>
+<text x="40" y="226" font-size="11" fill="#1c5cab" text-anchor="start" font-weight="400">3 / 6 / 12 N (weak / med / strong)</text>
+<path d="M27.5,301.7 A252,252 0 0,1 62.7,251.4" fill="none" stroke="#6b6b68" stroke-width="2" marker-end="url(#am)"/>
+<text x="40" y="446" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">start: |θ₀| = 50–80°, ω₀ ∈ [−1, 1] rad/s</text>
+<path d="M223,150 q4,-11 13,-9 q10,2 8,12 q-3,9 -12,8 q-11,-2 -9,-11 z" fill="#7a5c3e"/>
+<line x1="232" y1="164" x2="232" y2="202" stroke="#7a5c3e" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#an)"/>
+<text x="216" y="144" font-size="11" fill="#7a5c3e" text-anchor="end" font-weight="400">stone dropped at x = 0 at random times:</text>
+<text x="216" y="158" font-size="11" fill="#7a5c3e" text-anchor="end" font-weight="400">hits near the top, kicks the stick</text>
+<text x="216" y="172" font-size="11" fill="#7a5c3e" text-anchor="end" font-weight="400">away from upright by 0.5–2 rad/s</text>
+<text x="52" y="412" font-size="11" fill="#c53030" text-anchor="start" font-weight="400">falls flat (|θ| = 90°): episode ends</text>
+<circle cx="511" cy="95" r="11" fill="#2b2b2a"/>
+<text x="511" y="99" font-size="12" fill="#fcfcfb" text-anchor="middle" font-weight="700">B</text>
+<text x="530" y="100" font-size="16" fill="#2b2b2a" text-anchor="start" font-weight="600">Three phases, one network, trained in order</text>
+<rect x="500" y="114" width="228" height="196" rx="12" fill="none" stroke="#d9d8d4"/>
+<text x="512" y="136" font-size="14" fill="#2b2b2a" text-anchor="start" font-weight="600">1 · R</text>
+<line x1="554" y1="222" x2="674" y2="222" stroke="#2b2b2a" stroke-width="1.5"/>
+<rect x="614" y="140" width="5" height="82" fill="url(#hatch)" stroke="#6b6b68"/>
+<line x1="614" y1="222" x2="556.7" y2="181.8" stroke="#2b2b2a" stroke-width="4" stroke-linecap="round" opacity="1"/>
+<line x1="545.0" y1="191.9" x2="566.0" y2="191.9" stroke="#1c5cab" stroke-width="2.5" marker-end="url(#ab)"/>
+<circle cx="614" cy="222" r="4" fill="#fcfcfb" stroke="#2b2b2a" stroke-width="1.5"/>
+<text x="512" y="250" font-size="11.5" fill="#6b6b68" text-anchor="start" font-weight="400">wall on; stick starts left</text>
+<text x="512" y="267" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="400">actions: none, push R × 3</text>
+<text x="512" y="284" font-size="11.5" fill="#6b6b68" text-anchor="start" font-weight="400">200 episodes, snapshot / 50</text>
+<line x1="730" y1="212" x2="743" y2="212" stroke="#2b2b2a" stroke-width="2" marker-end="url(#ai)"/>
+<rect x="745" y="114" width="228" height="196" rx="12" fill="none" stroke="#d9d8d4"/>
+<text x="757" y="136" font-size="14" fill="#2b2b2a" text-anchor="start" font-weight="600">2 · L</text>
+<line x1="799" y1="222" x2="919" y2="222" stroke="#2b2b2a" stroke-width="1.5"/>
+<rect x="854" y="140" width="5" height="82" fill="url(#hatch)" stroke="#6b6b68"/>
+<line x1="859" y1="222" x2="916.3" y2="181.8" stroke="#2b2b2a" stroke-width="4" stroke-linecap="round" opacity="1"/>
+<line x1="928.0" y1="191.9" x2="907.0" y2="191.9" stroke="#c53030" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="859" cy="222" r="4" fill="#fcfcfb" stroke="#2b2b2a" stroke-width="1.5"/>
+<text x="757" y="250" font-size="11.5" fill="#6b6b68" text-anchor="start" font-weight="400">wall on; stick starts right</text>
+<text x="757" y="267" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="400">actions: none, L × 3, R × 3</text>
+<text x="757" y="284" font-size="11.5" fill="#6b6b68" text-anchor="start" font-weight="400">200 episodes, snapshot / 50</text>
+<line x1="975" y1="212" x2="988" y2="212" stroke="#2b2b2a" stroke-width="2" marker-end="url(#ai)"/>
+<rect x="990" y="114" width="228" height="196" rx="12" fill="none" stroke="#d9d8d4"/>
+<text x="1002" y="136" font-size="14" fill="#2b2b2a" text-anchor="start" font-weight="600">3 · mixed</text>
+<line x1="1044" y1="222" x2="1164" y2="222" stroke="#2b2b2a" stroke-width="1.5"/>
+<line x1="1104" y1="222" x2="1046.7" y2="181.8" stroke="#2b2b2a" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+<line x1="1035.0" y1="191.9" x2="1056.0" y2="191.9" stroke="#1c5cab" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="1104" y1="222" x2="1161.3" y2="181.8" stroke="#2b2b2a" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+<line x1="1173.0" y1="191.9" x2="1152.0" y2="191.9" stroke="#c53030" stroke-width="2.5" marker-end="url(#ar)"/>
+<circle cx="1104" cy="222" r="4" fill="#fcfcfb" stroke="#2b2b2a" stroke-width="1.5"/>
+<text x="1002" y="250" font-size="11.5" fill="#6b6b68" text-anchor="start" font-weight="400">no wall; random start side</text>
+<text x="1002" y="267" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="400">actions: none, L × 3, R × 3</text>
+<text x="1002" y="284" font-size="11.5" fill="#6b6b68" text-anchor="start" font-weight="400">400 episodes, snapshot / 100</text>
+<text x="500" y="332" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">Each phase continues from the previous phase&#x27;s final W, critic and β. In the L phase the R groups are read out and act:</text>
+<text x="500" y="347" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">an R push there pushes the stick away from the wall (towards the ground).</text>
+<circle cx="511" cy="395" r="11" fill="#2b2b2a"/>
+<text x="511" y="399" font-size="12" fill="#fcfcfb" text-anchor="middle" font-weight="700">C</text>
+<text x="530" y="400" font-size="16" fill="#2b2b2a" text-anchor="start" font-weight="600">The network and how A is read out</text>
+<text x="500" y="432" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">(θ, ω) of the stick</text>
+<line x1="540" y1="440" x2="540" y2="460" stroke="#6b6b68" stroke-width="1.5" marker-end="url(#am)"/>
+<rect x="500" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="507" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="514" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="521" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="528" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="535" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="542" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="549" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="556" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="563" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="570" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="577" y="466" width="6" height="6" fill="#cde2fb"/>
+<rect x="500" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="507" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="514" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="521" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="528" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="535" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="542" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="549" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="556" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="563" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="570" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="577" y="473" width="6" height="6" fill="#cde2fb"/>
+<rect x="500" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="507" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="514" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="521" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="528" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="535" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="542" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="549" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="556" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="563" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="570" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="577" y="480" width="6" height="6" fill="#cde2fb"/>
+<rect x="500" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="507" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="514" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="521" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="528" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="535" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="542" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="549" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="556" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="563" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="570" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="577" y="487" width="6" height="6" fill="#cde2fb"/>
+<rect x="500" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="507" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="514" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="521" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="528" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="535" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="542" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="549" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="556" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="563" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="570" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="577" y="494" width="6" height="6" fill="#cde2fb"/>
+<rect x="500" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="507" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="514" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="521" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="528" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="535" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="542" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="549" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="556" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="563" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="570" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="577" y="501" width="6" height="6" fill="#cde2fb"/>
+<rect x="500" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="507" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="514" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="521" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="528" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="535" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="542" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="549" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="556" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="563" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="570" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="577" y="508" width="6" height="6" fill="#fbe3e3"/>
+<rect x="500" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="507" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="514" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="521" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="528" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="535" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="542" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="549" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="556" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="563" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="570" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="577" y="515" width="6" height="6" fill="#fbe3e3"/>
+<rect x="500" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="507" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="514" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="521" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="528" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="535" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="542" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="549" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="556" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="563" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="570" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="577" y="522" width="6" height="6" fill="#fbe3e3"/>
+<rect x="500" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="507" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="514" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="521" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="528" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="535" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="542" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="549" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="556" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="563" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="570" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="577" y="529" width="6" height="6" fill="#fbe3e3"/>
+<rect x="500" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="507" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="514" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="521" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="528" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="535" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="542" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="549" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="556" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="563" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="570" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="577" y="536" width="6" height="6" fill="#fbe3e3"/>
+<rect x="500" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="507" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="514" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="521" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="528" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="535" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="542" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="549" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="556" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="563" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="570" y="543" width="6" height="6" fill="#fbe3e3"/>
+<rect x="577" y="543" width="6" height="6" fill="#fbe3e3"/>
+<text x="500" y="566" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="600">controller C: 12 × 12 grid</text>
+<text x="500" y="581" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">Gaussian RFs over (θ, ω)</text>
+<text x="500" y="595" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">144 neurons, no recurrence</text>
+<text x="500" y="609" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">rows 1–6 (blue): θ &lt; 0</text>
+<circle cx="691" cy="498" r="24" fill="#86b6ef" stroke="#2b2b2a"/>
+<text x="691" y="502" font-size="12" fill="#2b2b2a" text-anchor="middle" font-weight="600">L1</text>
+<line x1="588" y1="508" x2="665" y2="498" stroke="#6b6b68" stroke-width="2" marker-end="url(#am)"/>
+<circle cx="691" cy="566" r="24" fill="#86b6ef" stroke="#2b2b2a"/>
+<text x="691" y="570" font-size="12" fill="#2b2b2a" text-anchor="middle" font-weight="600">L2</text>
+<line x1="588" y1="508" x2="665" y2="566" stroke="#6b6b68" stroke-width="2" marker-end="url(#am)"/>
+<text x="691" y="608" font-size="11" fill="#6b6b68" text-anchor="middle" font-weight="400">latents 16 + 16</text>
+<line x1="588" y1="472" x2="746" y2="456" stroke="#6b6b68" stroke-width="2" marker-end="url(#am)"/>
+<line x1="715" y1="498" x2="746" y2="506" stroke="#6b6b68" stroke-width="1.5" marker-end="url(#am)"/>
+<line x1="715" y1="566" x2="746" y2="556" stroke="#6b6b68" stroke-width="1.5" marker-end="url(#am)"/>
+<rect x="750" y="430" width="470" height="194" rx="12" fill="none" stroke="#6b6b68" stroke-dasharray="5 4"/>
+<text x="1212" y="640" font-size="11" fill="#6b6b68" text-anchor="end" font-weight="400">A: one community for the map term, 7 blocks × 8 neurons = 56</text>
+<text x="826.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">none</text>
+<text x="886.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">L weak</text>
+<text x="946.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">L med</text>
+<text x="1006.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">L strong</text>
+<text x="1066.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">R weak</text>
+<text x="1126.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">R med</text>
+<text x="1186.0" y="452" font-size="10" fill="#6b6b68" text-anchor="middle" font-weight="400">R strong</text>
+<text x="762" y="488" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="600">R phase</text>
+<rect x="814" y="466" width="56" height="34" rx="6" fill="#f0efec" stroke="#9a9993"/>
+<text x="842.0" y="487" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">none</text>
+<rect x="874" y="466" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="902.0" y="481" font-size="9.5" fill="#2b2b2a" text-anchor="middle" font-weight="400">push weak</text>
+<text x="902.0" y="494" font-size="9.5" fill="#6b6b68" text-anchor="middle" font-weight="400">(R)</text>
+<rect x="1054" y="466" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1082.0" y="481" font-size="9.5" fill="#2b2b2a" text-anchor="middle" font-weight="400">push weak</text>
+<text x="1082.0" y="494" font-size="9.5" fill="#6b6b68" text-anchor="middle" font-weight="400">(R)</text>
+<rect x="934" y="466" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="962.0" y="481" font-size="9.5" fill="#2b2b2a" text-anchor="middle" font-weight="400">push med</text>
+<text x="962.0" y="494" font-size="9.5" fill="#6b6b68" text-anchor="middle" font-weight="400">(R)</text>
+<rect x="1114" y="466" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1142.0" y="481" font-size="9.5" fill="#2b2b2a" text-anchor="middle" font-weight="400">push med</text>
+<text x="1142.0" y="494" font-size="9.5" fill="#6b6b68" text-anchor="middle" font-weight="400">(R)</text>
+<rect x="994" y="466" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1022.0" y="481" font-size="9.5" fill="#2b2b2a" text-anchor="middle" font-weight="400">push strong</text>
+<text x="1022.0" y="494" font-size="9.5" fill="#6b6b68" text-anchor="middle" font-weight="400">(R)</text>
+<rect x="1174" y="466" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1202.0" y="481" font-size="9.5" fill="#2b2b2a" text-anchor="middle" font-weight="400">push strong</text>
+<text x="1202.0" y="494" font-size="9.5" fill="#6b6b68" text-anchor="middle" font-weight="400">(R)</text>
+<text x="762" y="540" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="600">L phase</text>
+<rect x="814" y="518" width="56" height="34" rx="6" fill="#f0efec" stroke="#9a9993"/>
+<text x="842.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">none</text>
+<rect x="874" y="518" width="56" height="34" rx="6" fill="#fbe3e3" stroke="#c53030"/>
+<text x="902.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">L w</text>
+<rect x="934" y="518" width="56" height="34" rx="6" fill="#fbe3e3" stroke="#c53030"/>
+<text x="962.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">L m</text>
+<rect x="994" y="518" width="56" height="34" rx="6" fill="#fbe3e3" stroke="#c53030"/>
+<text x="1022.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">L s</text>
+<rect x="1054" y="518" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1082.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">R w</text>
+<rect x="1114" y="518" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1142.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">R m</text>
+<rect x="1174" y="518" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1202.0" y="539" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">R s</text>
+<text x="762" y="592" font-size="11.5" fill="#2b2b2a" text-anchor="start" font-weight="600">mixed</text>
+<rect x="814" y="570" width="56" height="34" rx="6" fill="#f0efec" stroke="#9a9993"/>
+<text x="842.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">none</text>
+<rect x="874" y="570" width="56" height="34" rx="6" fill="#fbe3e3" stroke="#c53030"/>
+<text x="902.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">L w</text>
+<rect x="934" y="570" width="56" height="34" rx="6" fill="#fbe3e3" stroke="#c53030"/>
+<text x="962.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">L m</text>
+<rect x="994" y="570" width="56" height="34" rx="6" fill="#fbe3e3" stroke="#c53030"/>
+<text x="1022.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">L s</text>
+<rect x="1054" y="570" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1082.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">R w</text>
+<rect x="1114" y="570" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1142.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">R m</text>
+<rect x="1174" y="570" width="56" height="34" rx="6" fill="#dbe7f7" stroke="#1c5cab"/>
+<text x="1202.0" y="591" font-size="10" fill="#2b2b2a" text-anchor="middle" font-weight="400">R s</text>
+<text x="762" y="616" font-size="10" fill="#6b6b68" text-anchor="start" font-weight="400">R phase: a push level is its L block + R block read out together (16 neurons)</text>
+<circle cx="35" cy="645" r="11" fill="#2b2b2a"/>
+<text x="35" y="649" font-size="12" fill="#fcfcfb" text-anchor="middle" font-weight="700">D</text>
+<text x="54" y="650" font-size="16" fill="#2b2b2a" text-anchor="start" font-weight="600">Reward, episode rules and tests</text>
+<text x="24" y="680" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Reward per step</text>
+<text x="144" y="680" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">+1 if |θ| ≤ 5°;  minus a push cost on every push, anywhere: 0.0125 / 0.025 / 0.05 for weak / medium / strong</text>
+<text x="24" y="704" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Episode ends</text>
+<text x="144" y="704" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">the stick falls flat (|θ| = 90°), or after 2,000 steps of 0.02 s (40 s; cap for now, target 10,000)</text>
+<text x="24" y="728" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Stone</text>
+<text x="144" y="728" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">falls with probability 0.01 per step (one every 2 s on average); kicks ω away from upright by U(0.5, 2) rad/s</text>
+<text x="24" y="752" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Stick</text>
+<text x="144" y="752" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">uniform, 1 m, 1 kg, fixed pivot; I ω̇ = m g (l/2) sin θ ± F · ¾ l, I = m l²/3; semi-implicit Euler, Δt = 0.02 s</text>
+<text x="24" y="776" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Forces</text>
+<text x="144" y="776" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">weak 3 N holds the stick up to ~27° from upright, medium 6 N up to ~66°, strong 12 N lifts it from flat</text>
+<text x="24" y="800" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Model</text>
+<text x="144" y="800" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">model v4, flow engine, dynamic regime (map term λ = 0.05); C 144 (12 × 12 over θ, ω), L1 16, L2 16, A 56</text>
+<text x="24" y="824" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Frozen tests</text>
+<text x="144" y="824" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">network after R → L only and mixed;  network after L → mixed;  50 episodes each, plasticity off</text>
+<text x="24" y="848" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="600">Analysis</text>
+<text x="144" y="848" font-size="12" fill="#2b2b2a" text-anchor="start" font-weight="400">walk metrics (map equation, visit shares, readout policy) and weight structure at each phase end, node-link figure</text>
+<text x="24" y="878" font-size="11" fill="#6b6b68" text-anchor="start" font-weight="400">Solvability check: a hand-written PD controller using each phase&#x27;s actions keeps the stick in the band 93% (R, L) and 98% (mixed) of the time.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkM2EzNjRhNC0xMjJmLTRhNGEtYWM2NC1hOTU0OGVmNjllY2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCiHlB10k43u9VcYB6FR/OMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplNjMxYWQyNC05NzczLTQwYzMtYTIyMC0zN2Y0YjlkNThhYjdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCDRBIOsjOGIjbD2brnllgAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggRO/X+JOq8SavwTHwfLwuyPTP/v2eNE4ojdi4iUsFRnWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIMqC2TeJj18aMU+MoBLgngAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJu/iRtUuolO8WPxD81dUIZye3VHZinajZ1w9odTUzsnZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXKaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQzYTM2NGE0LTEyMmYtNGE0YS1hYzY0LWE5NTQ4ZWY2OWVjYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM2N2FhMGI3LTg1YzctNDliZS1iYjcwLWQxNmJjZTFmMzk4OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBE79f4k6rxJq/BMfB8vC7I9M/+/Z40TiiN2LiJSwVGdaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggkv5HWoUgzCeQ6Wn31SPuYeTtjBN5/XV9FD+mVo4NFeiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkIahDWGRXebMewW5wOJrg1uly49ZE4399aeWwD+fmqB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPdUydcjgvSJUgk4k9HItRdpNw7yxrQIdiG8aM92wKP2hEs3PE1MDK1pmaHsYppMhrkw0q9962dQ6eSKENz91EE=</c2pa:manifest></metadata></svg>

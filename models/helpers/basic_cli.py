@@ -25,6 +25,7 @@ def variant_tokens(a):
     t += [qif_token(a)] if a.engine == "qif" and a.backend == "spiking" else []
     t += [lif_token(a)] if a.engine == "lif" and a.backend == "spiking" else []
     t += [qif_token(a).replace("qif", "q", 1)] if a.backend == "mpr" and qif_overrides(a) else []
+    t += [f"th{a.relu_theta:g}"] if a.backend == "relu" and a.relu_theta is not None else []
     if a.rule != "v4":
         t += ["-".join([a.rule] + ([f"ot{a.obs_tau:g}"] if a.obs_tau else [])
                        + (["ebmod"] if a.ebar == "module" else []) + (["stk"] if a.step_stat == "kappa" else []))]

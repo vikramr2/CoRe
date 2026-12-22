@@ -1,0 +1,102 @@
+Each sub-task trained alone from a fresh network (model v4, flow, dynamic regime). T25 / T50 / T75: episodes until the 20-episode mean return first reaches 25 / 50 / 75 \% of max\_steps, mean $\pm$ sd (ddof 0) over the runs that reach it [count]; median counts the others as the phase length + 1. Solved = T50 reached. Returns: last-50 training mean and the frozen test (50 episodes), mean $\pm$ sd over seeds. Structure at the final snapshot.
+
+\paragraph*{R (4 actions, 200 episodes)}
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}}
+\toprule
+\textbf{p\_\allowbreak{}cross} & \textbf{A} & \textbf{latents} & \textbf{n} & \textbf{solved} & \textbf{T25} & \textbf{T50 (median)} & \textbf{T75} & \textbf{train last 50} & \textbf{frozen} & \textbf{in band} & \textbf{L\_\allowbreak{}W} & \textbf{A\_\allowbreak{}LR} & \textbf{A parts} & \textbf{into C} \\
+\midrule
+\endhead
+0.5 & one & L1, L2 & 5 & 0/\allowbreak{}5 & 181.5 $\pm$ 6.5 [2] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 363.3 $\pm$ 212.9 & 584.8 $\pm$ 430.1 & 37.1 $\pm$ 19.9\% & 6.988 & 0.432 & 0.000 & 0.027 \\
+0.5 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 3/\allowbreak{}5 & 151.0 $\pm$ 20.1 [4] & 176.0 $\pm$ 15.8 [3] (193) & -\allowbreak{}-\allowbreak{} [0] & 777.0 $\pm$ 414.9 & 953.0 $\pm$ 490.8 & 54.7 $\pm$ 22.5\% & 6.297 & 0.012 & 0.004 & 0.028 \\
+0.25 & one & L1, L2 & 5 & 1/\allowbreak{}5 & 158.7 $\pm$ 28.4 [3] & 150.0 $\pm$ 0.0 [1] (201) & 197.0 $\pm$ 0.0 [1] & 603.6 $\pm$ 472.6 & 846.4 $\pm$ 553.9 & 49.4 $\pm$ 26.1\% & 6.605 & 0.451 & 0.000 & 0.014 \\
+0.25 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 4/\allowbreak{}5 & 97.0 $\pm$ 4.9 [4] & 136.0 $\pm$ 22.0 [4] (154) & 181.0 $\pm$ 15.0 [2] & 1145.0 $\pm$ 507.3 & 1302.7 $\pm$ 599.1 & 70.1 $\pm$ 27.5\% & 5.745 & 0.005 & 0.002 & 0.014 \\
+0.005 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 156.0 $\pm$ 43.7 & 151.7 $\pm$ 38.5 & 15.6 $\pm$ 2.0\% & 5.247 & 0.458 & 0.000 & 0.000 \\
+0.005 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 147.1 $\pm$ 41.6 & 175.6 $\pm$ 26.3 & 17.7 $\pm$ 2.0\% & 4.869 & 0.001 & 0.000 & 0.001 \\
+\bottomrule
+\end{longtable}}
+\paragraph*{L (7 actions, 200 episodes)}
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}}
+\toprule
+\textbf{p\_\allowbreak{}cross} & \textbf{A} & \textbf{latents} & \textbf{n} & \textbf{solved} & \textbf{T25} & \textbf{T50 (median)} & \textbf{T75} & \textbf{train last 50} & \textbf{frozen} & \textbf{in band} & \textbf{L\_\allowbreak{}W} & \textbf{A\_\allowbreak{}LR} & \textbf{A parts} & \textbf{into C} \\
+\midrule
+\endhead
+0.5 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 136.0 $\pm$ 65.4 & 214.4 $\pm$ 162.1 & 20.3 $\pm$ 7.8\% & 6.544 & 0.430 & 0.000 & 0.027 \\
+0.5 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 2/\allowbreak{}5 & 143.3 $\pm$ 28.6 [3] & 160.0 $\pm$ 8.0 [2] (201) & 183.0 $\pm$ 0.0 [1] & 677.0 $\pm$ 556.3 & 807.2 $\pm$ 631.3 & 48.3 $\pm$ 29.8\% & 6.157 & 0.011 & 0.004 & 0.027 \\
+0.25 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 132.4 $\pm$ 19.9 & 136.9 $\pm$ 28.1 & 15.6 $\pm$ 1.6\% & 6.066 & 0.418 & 0.000 & 0.014 \\
+0.25 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 3/\allowbreak{}5 & 161.7 $\pm$ 9.7 [3] & 185.7 $\pm$ 4.1 [3] (191) & 199.0 $\pm$ 0.0 [1] & 644.9 $\pm$ 369.5 & 1110.4 $\pm$ 496.8 & 61.4 $\pm$ 23.8\% & 5.767 & 0.005 & 0.002 & 0.014 \\
+0.005 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 109.1 $\pm$ 26.5 & 121.6 $\pm$ 7.4 & 14.2 $\pm$ 0.5\% & 4.981 & 0.420 & 0.000 & 0.000 \\
+0.005 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (201) & -\allowbreak{}-\allowbreak{} [0] & 128.4 $\pm$ 39.8 & 123.3 $\pm$ 40.3 & 15.0 $\pm$ 0.7\% & 4.825 & 0.001 & 0.001 & 0.003 \\
+\bottomrule
+\end{longtable}}
+\paragraph*{mix (7 actions, 400 episodes)}
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0653\linewidth-2\tabcolsep}}
+\toprule
+\textbf{p\_\allowbreak{}cross} & \textbf{A} & \textbf{latents} & \textbf{n} & \textbf{solved} & \textbf{T25} & \textbf{T50 (median)} & \textbf{T75} & \textbf{train last 50} & \textbf{frozen} & \textbf{in band} & \textbf{L\_\allowbreak{}W} & \textbf{A\_\allowbreak{}LR} & \textbf{A parts} & \textbf{into C} \\
+\midrule
+\endhead
+0.5 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (401) & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}15.6 $\pm$ 0.6 & -\allowbreak{}15.8 $\pm$ 0.4 & 4.8 $\pm$ 1.8\% & 7.011 & 0.372 & 0.000 & 0.030 \\
+0.5 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (401) & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}15.2 $\pm$ 0.6 & -\allowbreak{}15.0 $\pm$ 0.5 & 5.3 $\pm$ 1.1\% & 6.630 & 0.033 & 0.011 & 0.049 \\
+0.25 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (401) & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}15.0 $\pm$ 0.3 & -\allowbreak{}14.8 $\pm$ 0.3 & 5.7 $\pm$ 1.2\% & 6.511 & 0.338 & 0.000 & 0.015 \\
+0.25 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (401) & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}14.7 $\pm$ 0.2 & -\allowbreak{}15.2 $\pm$ 0.3 & 4.2 $\pm$ 1.0\% & 5.906 & 0.013 & 0.006 & 0.026 \\
+0.005 & one & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (401) & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}15.6 $\pm$ 0.4 & -\allowbreak{}15.5 $\pm$ 0.5 & 5.8 $\pm$ 0.7\% & 5.468 & 0.349 & 0.000 & 0.000 \\
+0.005 & none/\allowbreak{}L/\allowbreak{}R & L1, L2 & 5 & 0/\allowbreak{}5 & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}-\allowbreak{} [0] (401) & -\allowbreak{}-\allowbreak{} [0] & -\allowbreak{}15.3 $\pm$ 0.9 & -\allowbreak{}15.4 $\pm$ 0.7 & 5.2 $\pm$ 1.7\% & 5.073 & 0.001 & 0.001 & 0.003 \\
+\bottomrule
+\end{longtable}}
+\paragraph*{Latents $\to$ actions}
+pref\_Lk = (weight Lk $\to$ A-R - Lk $\to$ A-L) / (Lk $\to$ A-L + Lk $\to$ A-R); $|$pref$|$ mean over L1, L2 and seeds at episode 0 $\to$ end; opposite: runs whose L1 and L2 end with preferences of opposite sign; to A: share of the latents' outgoing weight that goes to A (start $\to$ end).
+
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1089\linewidth-2\tabcolsep}}
+\toprule
+\textbf{task} & \textbf{p\_\allowbreak{}cross} & \textbf{A} & \textbf{n} & \textbf{pref L1 (end, per seed)} & \textbf{pref L2 (end, per seed)} & \textbf{$|$pref$|$ start $\to$ end} & \textbf{opposite} & \textbf{to A start $\to$ end} \\
+\midrule
+\endhead
+R & 0.5 & one & 5 & +0.03, -\allowbreak{}0.11, -\allowbreak{}0.09, -\allowbreak{}0.02, +0.03 & +0.04, +0.12, -\allowbreak{}0.04, -\allowbreak{}0.02, -\allowbreak{}0.01 & 0.02 $\to$ 0.05 & 2/\allowbreak{}5 & 0.244 $\to$ 0.808 \\
+R & 0.5 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}0.03, +0.02, -\allowbreak{}0.13, +0.01, +0.03 & -\allowbreak{}0.22, +0.21, -\allowbreak{}0.02, -\allowbreak{}0.05, +0.09 & 0.02 $\to$ 0.08 & 1/\allowbreak{}5 & 0.244 $\to$ 0.559 \\
+R & 0.25 & one & 5 & -\allowbreak{}0.12, -\allowbreak{}0.17, -\allowbreak{}0.32, -\allowbreak{}0.05, -\allowbreak{}0.03 & +0.22, +0.26, -\allowbreak{}0.05, +0.07, +0.01 & 0.04 $\to$ 0.13 & 4/\allowbreak{}5 & 0.234 $\to$ 0.734 \\
+R & 0.25 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}0.08, -\allowbreak{}0.25, -\allowbreak{}0.19, +0.11, +0.02 & +0.07, +0.17, +0.00, +0.22, +0.15 & 0.04 $\to$ 0.13 & 3/\allowbreak{}5 & 0.234 $\to$ 0.419 \\
+R & 0.005 & one & 5 & -\allowbreak{}1.00, -\allowbreak{}1.00, +1.00, +1.00, +1.00 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, +0.33, -\allowbreak{}1.00 & 0.67 $\to$ 0.93 & 2/\allowbreak{}5 & 0.028 $\to$ 0.105 \\
+R & 0.005 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}1.00, -\allowbreak{}1.00, +0.97, +1.00, +1.00 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, +0.33, -\allowbreak{}0.99 & 0.67 $\to$ 0.93 & 2/\allowbreak{}5 & 0.028 $\to$ 0.100 \\
+L & 0.5 & one & 5 & -\allowbreak{}0.95, -\allowbreak{}0.97, -\allowbreak{}0.97, -\allowbreak{}0.96, -\allowbreak{}0.96 & -\allowbreak{}0.94, -\allowbreak{}0.97, -\allowbreak{}0.97, -\allowbreak{}0.96, -\allowbreak{}0.97 & 0.02 $\to$ 0.96 & 0/\allowbreak{}5 & 0.244 $\to$ 0.904 \\
+L & 0.5 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}0.95, -\allowbreak{}0.65, -\allowbreak{}0.82, -\allowbreak{}0.87, -\allowbreak{}0.45 & -\allowbreak{}0.95, -\allowbreak{}0.65, -\allowbreak{}0.86, -\allowbreak{}0.66, -\allowbreak{}0.31 & 0.02 $\to$ 0.72 & 0/\allowbreak{}5 & 0.244 $\to$ 0.663 \\
+L & 0.25 & one & 5 & -\allowbreak{}0.98, -\allowbreak{}0.98, -\allowbreak{}0.84, -\allowbreak{}0.53, -\allowbreak{}0.98 & -\allowbreak{}0.98, -\allowbreak{}0.99, -\allowbreak{}0.98, -\allowbreak{}0.53, -\allowbreak{}0.95 & 0.04 $\to$ 0.87 & 0/\allowbreak{}5 & 0.234 $\to$ 0.875 \\
+L & 0.25 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}0.60, -\allowbreak{}0.11, -\allowbreak{}0.98, -\allowbreak{}0.93, -\allowbreak{}0.89 & -\allowbreak{}0.86, -\allowbreak{}0.37, -\allowbreak{}0.98, -\allowbreak{}0.71, -\allowbreak{}0.95 & 0.04 $\to$ 0.74 & 0/\allowbreak{}5 & 0.234 $\to$ 0.675 \\
+L & 0.005 & one & 5 & -\allowbreak{}1.00, -\allowbreak{}1.00, +0.02, +1.00, +1.00 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}0.99, -\allowbreak{}0.99 & 0.67 $\to$ 0.90 & 3/\allowbreak{}5 & 0.028 $\to$ 0.062 \\
+L & 0.005 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}0.21, +1.00, +1.00 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00 & 0.67 $\to$ 0.92 & 2/\allowbreak{}5 & 0.028 $\to$ 0.071 \\
+mix & 0.5 & one & 5 & -\allowbreak{}0.89, -\allowbreak{}0.26, -\allowbreak{}0.14, +0.31, -\allowbreak{}0.36 & -\allowbreak{}0.89, -\allowbreak{}0.05, -\allowbreak{}0.06, +0.41, -\allowbreak{}0.28 & 0.02 $\to$ 0.37 & 0/\allowbreak{}5 & 0.244 $\to$ 0.785 \\
+mix & 0.5 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}0.82, +0.45, -\allowbreak{}0.11, +0.87, -\allowbreak{}0.93 & -\allowbreak{}0.82, +0.56, -\allowbreak{}0.05, +0.87, -\allowbreak{}0.93 & 0.02 $\to$ 0.64 & 0/\allowbreak{}5 & 0.244 $\to$ 0.776 \\
+mix & 0.25 & one & 5 & -\allowbreak{}0.85, +0.23, -\allowbreak{}0.69, -\allowbreak{}0.14, +0.86 & -\allowbreak{}0.85, +0.11, -\allowbreak{}0.85, -\allowbreak{}0.07, +0.91 & 0.04 $\to$ 0.56 & 0/\allowbreak{}5 & 0.234 $\to$ 0.657 \\
+mix & 0.25 & none/\allowbreak{}L/\allowbreak{}R & 5 & +0.92, +0.25, +0.72, +0.60, +0.29 & +0.88, +0.38, +0.61, +0.52, +0.45 & 0.04 $\to$ 0.56 & 0/\allowbreak{}5 & 0.234 $\to$ 0.735 \\
+mix & 0.005 & one & 5 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}0.88, +1.00, +1.00 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}0.99, +0.96 & 0.67 $\to$ 0.98 & 1/\allowbreak{}5 & 0.028 $\to$ 0.079 \\
+mix & 0.005 & none/\allowbreak{}L/\allowbreak{}R & 5 & -\allowbreak{}1.00, -\allowbreak{}0.14, +1.00, +1.00, +1.00 & -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}1.00, -\allowbreak{}0.99, +0.00 & 0.67 $\to$ 0.81 & 2/\allowbreak{}5 & 0.028 $\to$ 0.102 \\
+\bottomrule
+\end{longtable}}
+\paragraph*{Contrasts}
+Two-sided Mann--Whitney on T50 (unsolved = phase length + 1) and the frozen return (first group minus second: $\Delta$ of the means); Kruskal--Wallis across the three p\_cross. Uncorrected p (36 + 12 tests per task family); with 5 vs 5 seeds the smallest possible MW p is 0.0079.
+
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1633\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1633\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1633\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1633\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1633\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1633\linewidth-2\tabcolsep}}
+\toprule
+\textbf{task} & \textbf{contrast} & \textbf{$\Delta$ T50} & \textbf{p T50} & \textbf{$\Delta$ frozen} & \textbf{p frozen} \\
+\midrule
+\endhead
+R & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.5, lat) & -\allowbreak{}15.0 & 0.072 & +368.2 & 0.31 \\
+R & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.25, lat) & -\allowbreak{}41.8 & 0.119 & +456.3 & 0.31 \\
+R & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.005, lat) & +0.0 & nan & +23.9 & 0.69 \\
+R & p\_\allowbreak{}cross 0.5 /\allowbreak{} 0.25 /\allowbreak{} 0.005 (a1, lat) & 201 /\allowbreak{} 191 /\allowbreak{} 201 & 0.368 & 585 /\allowbreak{} 846 /\allowbreak{} 152 & 0.0545 \\
+R & p\_\allowbreak{}cross 0.5 /\allowbreak{} 0.25 /\allowbreak{} 0.005 (a3, lat) & 186 /\allowbreak{} 149 /\allowbreak{} 201 & 0.0272 & 953 /\allowbreak{} 1303 /\allowbreak{} 176 & 0.059 \\
+L & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.5, lat) & -\allowbreak{}16.4 & 0.18 & +592.8 & 0.222 \\
+L & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.25, lat) & -\allowbreak{}9.2 & 0.072 & +973.5 & 0.00794 \\
+L & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.005, lat) & +0.0 & nan & +1.8 & 0.31 \\
+L & p\_\allowbreak{}cross 0.5 /\allowbreak{} 0.25 /\allowbreak{} 0.005 (a1, lat) & 201 /\allowbreak{} 201 /\allowbreak{} 201 & nan & 214 /\allowbreak{} 137 /\allowbreak{} 122 & 0.249 \\
+L & p\_\allowbreak{}cross 0.5 /\allowbreak{} 0.25 /\allowbreak{} 0.005 (a3, lat) & 185 /\allowbreak{} 192 /\allowbreak{} 201 & 0.188 & 807 /\allowbreak{} 1110 /\allowbreak{} 123 & 0.0271 \\
+mix & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.5, lat) & +0.0 & nan & +0.8 & 0.0556 \\
+mix & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.25, lat) & +0.0 & nan & -\allowbreak{}0.4 & 0.421 \\
+mix & A none/\allowbreak{}L/\allowbreak{}R vs one (px 0.005, lat) & +0.0 & nan & +0.2 & 1 \\
+mix & p\_\allowbreak{}cross 0.5 /\allowbreak{} 0.25 /\allowbreak{} 0.005 (a1, lat) & 401 /\allowbreak{} 401 /\allowbreak{} 401 & nan & -\allowbreak{}16 /\allowbreak{} -\allowbreak{}15 /\allowbreak{} -\allowbreak{}16 & 0.0388 \\
+mix & p\_\allowbreak{}cross 0.5 /\allowbreak{} 0.25 /\allowbreak{} 0.005 (a3, lat) & 401 /\allowbreak{} 401 /\allowbreak{} 401 & nan & -\allowbreak{}15 /\allowbreak{} -\allowbreak{}15 /\allowbreak{} -\allowbreak{}15 & 0.543 \\
+\bottomrule
+\end{longtable}}

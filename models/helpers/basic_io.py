@@ -63,5 +63,7 @@ def save_model(path, agent, snaps, cfg):
     the Config as JSON and the final critic u."""
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    extra = dict(mr=agent.mr, rroles=agent.rroles) if getattr(agent, "split", False) else {}  # iteration 019 readout
     np.savez_compressed(path, **{k: x.astype(np.float32) for k, x in snaps.items()}, mask=agent.mask, m=agent.m,
-                        roles=agent.roles, config=json.dumps(dataclasses.asdict(cfg)), u=agent.u.astype(np.float32))
+                        roles=agent.roles, config=json.dumps(dataclasses.asdict(cfg)), u=agent.u.astype(np.float32),
+                        **extra)

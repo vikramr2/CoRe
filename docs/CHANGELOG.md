@@ -1,5 +1,265 @@
 # Changelog
 
+## 2026-11-11
+
+### Added: `jax_stdp.transfer select` and `--seeds-file`, to pick strong source networks
+
+- **What `select` does:** it ranks the source networks by their frozen test (mean episode length over 50 episodes;
+  ties broken by the last 100 training episodes) and writes `<source-dir>/selected.json` with the best `--top` seeds.
+  It reports which seeds fall below `--min-frozen`, default 475.
+- **What `run --seeds-file` does:** it takes the selected seeds.
+- **`transfer_test/run_good.sh`:** runs the three steps (20 sources × 4,000 episodes, select the top 5, every arm on
+  every condition) and starts each step only if the previous one produced its output.
+- **`select` with no sources:** stops with a message instead of a traceback.
+- **Why:** the first round's sources only partly solved CartPole (frozen episode length 207–395 out of 500).
+
+### Changed: `docs/hypothesis_tests/`, transfer section updated for the new arms
+
+- **Design schematic** (`transfer_test/design_schematic.png`): now shows all eight arms: T, Toff, Tst, Tstoff, sealed,
+  cont, S and S2.
+- **New subsection H2.1b, same seed (S) vs fresh seed (S2):**
+  - block tables at the start and the end, with their differences;
+  - distance from the source and from each run's own start over training;
+  - end-of-run measures and learning curves, with T and Tst for reference;
+  - tables per condition and pooled (Mann–Whitney), plus the starting points and the mean block tables.
+- **Script:** `docs/hypothesis_tests/scripts/seed_compare.py`.
+
+### Added: transfer-test arms Tst, Tstoff and S2 (Proposal)
+
+- **Why:**
+  - The source and S start from the same initial W, because they use the same seed.
+  - The map term and homeostasis then drive both to the same L/A weights: synapse correlation 0.9999998, largest
+    difference 2e-4.
+  - So the arms below separate structure that is carried over from structure the map term would build anyway.
+- **Tst** (map term on) and **Tstoff** (map term off): the source's learned structure without its weight magnitudes.
+  - Synapses with W > 2e-3 get fresh weights U(0.5, 1.5), scaled so each neuron's outgoing weights sum to 1.
+  - Pruned synapses stay at the floor and can regrow.
+  - β is reset.
+  - Code: `transfer_test.run.structure_only`.
+- **S2:** from scratch on another seed (seed + 1000), so its starting mask and weights differ from the source's.
+- **Implementation:** in the NumPy runner and the JAX batch alike. JAX's Tst start equals `structure_only`.
+- **Analysis:**
+  - Synapse-level correlations use the synapses present in both networks.
+  - A second test table compares Tst with T, Tstoff, S and S2, and S2 with S.
+
+### Results: the no-controller → action grids, added to `docs/hypothesis_tests/` as H1.4b
+
+- **Summaries:** `summary.md`, `summary.csv`, `contrasts.csv` and box plots for
+  `results/grid_shape20_start10-20_noCA_jax/` and `..._noCA_exLA_jax/`.
+- **New figures:** the three wirings compared (latent preference, latents' output to A, frozen time in band), L1
+  against L2 preference per run, and per-grid box plots, learning curves and latent scatter.
+- **Appendices E and F:** the full group tables, latents tables and contrasts for both grids.
+
+### Changed: `docs/hypothesis_tests/` is now a 44-page figure and statistics report
+
+- **Organisation:** the report follows the formal hypotheses H1.1–H1.4 and H2.1.
+- **Figures:**
+  - the task and ablation schematics, plus cartoons of the transfer tasks and the no-controller → action wiring;
+  - learning curves, frozen-test, structure and latent-preference figures for the shaped and unshaped grids;
+  - the sequential-run curves;
+  - the transfer test's learning curves, drift over training and end-of-run measures.
+- **Captions** state only what the symbols and curves show.
+- **Interpretations:** each hypothesis ends with an empty box for Himanshu's interpretation.
+- **Appendices:** every per-group metric and every test (Mann–Whitney, Kruskal–Wallis, paired Wilcoxon), converted
+  from the analysis `summary.md` files. These cover both grids, the sequential stick run, the transfer test, the
+  sparsity pilot and the wall CartPole.
+- **Scripts:** in `docs/hypothesis_tests/scripts/`.
+- **Analysis outputs refreshed:**
+  - `transfer_test/results_jax/analysis/`;
+  - the grid `summary.md`, `summary.csv` and `contrasts.csv`, now with the latents table.
+
+### Added: the no-controller → action variant of the stick ablation grid (Proposal)
+
+- **Wiring (`--route noCA`):**
+  - no controller → action synapses, and controller → latent at probability 0.6 instead of 0.3;
+  - the latents are therefore A's only input, so this variant always has latents;
+  - each C → L synapse starts about 1.4× stronger, because each controller neuron's outgoing weights sum to 1.
+- **Map-term exemption (`--exempt-la`):** the map term leaves latent → action pairs alone too, as it does controller
+  → L/A. This adds the routing value `exempt_LA` (`core.exempt_pairs`).
+  - Pilot (R, p_cross 0.25, A split, 3 seeds, 100 episodes): without the exemption the map term pruned the latents'
+    output to A from 23% to 2%; with it the share rose to 87%.
+- **Code changes:**
+  - `core.build_network` takes `p_route` as a dict {target role: p}. The default path is unchanged, and the rng draws
+    are identical.
+  - `StickTask` has a `p_route` field, and `Agent` passes it on.
+- **Analysis:** the grid summary gets a "Latents → actions" table:
+  - each latent's preference for A-R over A-L, per seed, at the start and the end;
+  - how many runs end with opposite-sign preferences;
+  - the latents' output share to A.
+- **Where it runs:** NumPy `initialisation_prelim_test.grid` and JAX `jax_stdp.grid` alike. The JAX update with
+  `exempt_LA` matches NumPy to 1e-17.
+
+### Added: `docs/hypothesis_tests/`, notes on every hypothesis test so far
+
+- `hypothesis_tests.tex` (and the compiled PDF) lists each hypothesis in Himanshu's words, with its set-up, initial
+  results and interpretation:
+  - H1: the wall CartPole;
+  - H2: the sequential stick;
+  - H3 and H3b: the ablation grid and the map term inside one community;
+  - H4: latent preferences;
+  - H5: reward sparsity and shaping;
+  - H6: the shaped grid, still running;
+  - H7: the transfer test, not yet run.
+
+### Added: `jax_stdp/transfer.py`, the transfer test on the batched JAX agent
+
+- **What it covers:**
+  - the source task and all 9 transfer conditions as pure JAX environments (`transfer_envs.py`);
+  - the arms T, Toff, sealed, S and cont;
+  - the frozen test, writing `transfer_test.run`'s files to `transfer_test/results_jax/`.
+- **Batches:** one batch of 20 runs per condition, with λ set per run and the sealed restore applied per run.
+- **Check (`check_transfer.py`):**
+  - The environments, stepped from the NumPy state, agree to 1e-7, which is float32 observation rounding.
+  - One full agent step agrees with the NumPy agent to 1e-16 for every condition and arm.
+- **Also:** `transfer_test.analysis` takes `--results DIR`.
+
+### Changed: the transfer test's dense CartPole and stick rewards now use a survival form
+
+- **New reward:** 1 − |θ|/θ_fail per step, and −1 on failure. This applies to both the NumPy and JAX environments.
+- **Why:** the first version, −|θ|/θ_fail per step with −1 more on failure, made falling fast the best policy.
+  - Pilot: a from-scratch agent on CartPole with stones shortened its episodes to about 10 steps, against 24 for a
+    random policy.
+  - With the survival form it reaches about 200 steps within 100 episodes, in NumPy and JAX alike.
+
+### Added: `transfer_test/`, are learned communities kept on a new two-action task? (Proposal)
+
+- **Design (Himanshu):** 5 source networks are trained on CartPole (model v4, flow, dynamic λ 0.05, 1,500 episodes).
+  Each is then trained for 1,000 episodes on a new two-action task, and its L1, L2, A1, A2 structure is compared with
+  the source's.
+- **Tasks (`envs.py`):** 9 conditions, each with two actions:
+  - CartPole with a longer, heavier pole, dense and sparse;
+  - CartPole with stones, dense and sparse;
+  - the pushed stick (no wall, one push strength, 12° failure, the prelim's stones), dense and sparse;
+  - Pendulum, Acrobot and MountainCar with two torques or pushes, dense only.
+  - Dense rewards are −|θ|/θ_fail per step with −1 more on failure; sparse is −1 on failure only.
+  - Pendulum uses the scaled Gymnasium cost, Acrobot the shifted tip height, and MountainCar potential-based energy
+    shaping with +1 at the flag.
+- **Arms (`run.py`):**
+  - T: source W, map term on;
+  - Toff: source W, λ = 0;
+  - sealed: only C → L plastic;
+  - S: from scratch, same seed;
+  - cont: source W, more CartPole, the drift baseline.
+  - Transfer arms reset the critic, the traces, the TD normaliser and the task-rate schedule. The controller's
+    receptive fields are swapped to the new task's two variables.
+- **Analysis (`analysis.py`), on the L/A part against the source:**
+  - block-table distance;
+  - synapse-weight correlation;
+  - Louvain NMI;
+  - latent → action preference;
+  - L_W;
+  - training and frozen-test performance;
+  - Wilcoxon and Mann–Whitney tests.
+- **Runner:** `grid.py` runs the 190 jobs with a worker pool, resumably.
+- **Existing code:** no existing file changed. Tasks are registered in `tasks.ALL_TASKS` at import, under
+  `Transfer_<cond>`.
+
+### Added: `jax_stdp/`, a JAX re-implementation of the stick-grid path, batched over runs
+
+- **What it covers:** the flow engine with rule v4 (identical on flow to the emergent path the NumPy grid runs), the
+  phase readout, the A split, the latents, and the stick environment with shaping and start ranges.
+- **How it runs:** `jit` + `vmap` over runs of the same shape.
+  - Initial networks are built by the NumPy agent, so a seed gives the same W and mask.
+  - Finished runs are dropped from the stepped batch.
+- **Grid:** `python -m jax_stdp.grid run|summarize` writes the NumPy grid's files to `results/<grid>_jax/`.
+- **Per-frame check:** `python -m jax_stdp.check`, in float64 from the same state. Across 9 states, the walk, the
+  critic features, the eligibility, the pre-TD and task updates and the critic agree to at most 2e-16.
+- **Whole runs:** these agree statistically, since JAX's random numbers differ.
+  - On mixed (p-cross 0.25 and 0.5, 5 seeds each, c = 20, start 10–20°), the results match the NumPy pattern.
+  - Speed: 0.57 ms per run-frame against 4.6 ms for NumPy on the same 2 cores.
+- **Not included:** monitors and held-out diagnostics.
+- **Metal:** `jax-metal` is untested (float32 only); the CPU version is the default.
+- **Also:** `initialisation_prelim_test/grid.py` skips the Kruskal–Wallis test when only one p_cross is present.
+
+## 2026-11-10
+
+### Added: the ReLU (threshold-linear) rate engine `mapstdp/relu.py` (Proposal)
+
+- **Neuron model:** a threshold-linear network on the walk's T = W / d:
+  τ dr/dt = −r + [(1−α) T r + α v − θ α/N]₊.
+  - θ is the threshold in units of the mean teleportation per neuron. θ = 0 is the linear flow engine: with n hops it
+    is `core.flow` bit for bit, and converged it is the exact solve.
+  - The map r ↦ F(r) is an L1 contraction with factor 1 − α, so the steady state is unique. `rates()` iterates to it,
+    with a warm start across frames.
+  - The walk uses π = normalised rates, and the expected pairings J = T π as in the flow engine.
+- **Self-check** (`python -m mapstdp.relu`, added to `tests/test_regression.py`), all passing: the θ = 0 equivalences,
+  the fixed-point residual, agreement with the continuous ODE, uniqueness from two starts, and sparsity that rises with
+  θ (active fraction 0.92 / 0.62 / 0.12 / 0.07 at θ = 0.5 / 1 / 2 / 4 on a CartPole-sized network).
+- **Agent:** `backend="relu"` (`Config.relu` overrides `ReLUParams`; rule v4, one head). It shares the flow path for the
+  action and the updates, also in the `a_split` readout.
+  - `models.basic --backend relu --relu-theta θ` (result token `th<θ>`).
+  - `initialisation_prelim_test.run --engine relu`, and `grid --engine relu` (results in `results/grid_relu<θ>`).
+- **Golden fingerprints:** unchanged, bit-identical to HEAD in the same environment.
+- **Pilot:** CartPole with θ = 1 and the v4 flags reached a last-50 return of 160 after 100 episodes, at 2.0 ms per
+  frame (64 iterations per frame, 58% of neurons active).
+
+### Added: the initialisation prelim test (`initialisation_prelim_test/`, Proposal)
+
+- **Environment (`stick_env.py`):** a pushed stick on a fixed pivot with an elastic wall at vertical.
+  - Sides R, L and mix; three push strengths (3, 6 and 12 N, applied ⟂ at ¾ length); random stone kicks; a ±5° band.
+  - Registered as `StickWall{R,L}-v0` and `StickMix-v0`.
+- **Runner (`run.py`):** trains R → L → mixed with snapshots, checkpoints and resume, then runs the frozen tests.
+  - The network is C (12 × 12 over θ, ω), L1, L2 and one action community of 56 neurons.
+  - The readout changes by phase through the agent's readout partition (the `a_split` mechanism of iteration 019), and
+    the task lives in `ALL_TASKS`.
+- **Analysis (`analysis.py`):** the walk and structure metrics, the phase-end changes and the node-link figure.
+- **Scope:** no change to `mapstdp/`, `models/` or the golden tests.
+- **`--a-split {1,3,7}`:** splits A into communities: none / L / R (8, 24 and 24 neurons) or the 7 blocks. Each part is
+  wired like any other community, so the map term separates them too. The readout is unchanged.
+- **`--p-cross` runs and from-scratch controls:** these now write to their own result folders (`_px<p>`, `_<phases>`,
+  `_a<k>`), and `analysis.py` reports the number of episodes to criterion for each phase.
+- **`--latents {2,0}`:** trains without the latent modules.
+- **`--shaping angle --shaping-c c`** (off by default; results folder suffix `_shape<c>`): potential-based shaping,
+  r += c (γ Φ(s′) − Φ(s)) with Φ = 1 − |θ|/90° and Φ = 0 at the fallen state. A check with γ = 1 confirms the summed
+  shaping telescopes to −c Φ(s₀).
+  - **Pilot, seed 0, 200 episodes, c = 5:** neither L nor mixed learned. Episodes stayed at about 12 steps.
+  - **With γ = 0.99 in the shaping term,** the policy drifted to R weak in L. That's the push away from the wall, which
+    ends episodes sooner; the small per-step term c(γ − 1)Φ breaks the tie between "fall slowly" and "fall fast"
+    towards falling fast.
+  - **With γ = 1,** it drifted to none (0.68) instead.
+- **`--start LO HI`** (the |θ₀| range; default 50–80°) and **`--shaping-gamma`** (default 1, exact telescoping).
+  `grid.py` gains `--shaping-c` and `--start`, with results in `results/grid_shape<c>_start<lo>-<hi>`.
+- **Pilot 2** (seed 0, 200 episodes, max_steps 500; episodes to a 20-episode mean return ≥ 250):
+
+  | Task | Start 10–20° | Start 20–40° | Start 50–80° |
+  |---|---|---|---|
+  | L, c = 0 | 61 | never | never |
+  | L, c = 20 | 25 | 31 | 50 |
+  | L, c = 50 | 22 | 26 | 42 |
+  | mixed, c = 0 | never | never | never |
+  | mixed, c = 20 | 103 | never | never |
+  | mixed, c = 50 | never | never | never |
+
+  Random policy, share of episodes reaching the band, L / mixed: 0.18 / 0.17 at 10–20°, 0.04 / 0.02 at 20–40°, and 0
+  at 50–80°.
+- **`grid.py`:** the ablation grid, p_cross {0.5, 0.25, 0.005} × A {1, 3} × latents {2, 0} × tasks {R, L, mix} × 5 seeds,
+  each task trained alone. It has a resumable parallel runner and a summary with tables, contrasts and box plots.
+  `ablation_schematic.png` shows the design.
+
+### Added: the wall-transfer experiment (iteration 019, Proposal)
+
+- **Environment and task** (`models/helpers/tasks.py`):
+  - `CartPoleWall`: CartPole-v1 with an elastic wall at x = 0, sides R, L and mix, registered as
+    `CartPoleWall{R,L,Mix}-v0`.
+  - The `xgrid` encoder: a 6 × 6 × 4 grid over (x, θ, θ̇), with 144 controller neurons.
+  - Task `CartPoleX1A`: C, L1, L2 and one action community of 32 neurons, `Task.a_split`.
+  - These live in `XTASKS` / `ALL_TASKS`, not `TASKS`, so `--summary`, `--fidelity` and the task CLIs are unchanged.
+- **Readout partition** (`models/helpers/agent.py`):
+  - With `a_split`, the policy, the race groups and the Eq. 4b credit use A's halves (`mr`, `rroles`, `Kr`), while the
+    walk, the map term and the structure metrics keep the community partition.
+  - Otherwise the two partitions are the same objects. The golden fingerprints are bit-identical to HEAD, compared in
+    the same environment.
+  - `evaluate()`'s `p_A` is now indexed by the community roles, which is the same value as before.
+  - `save_model` also writes `mr` and `rroles` when `a_split` is set.
+- **`experiments/wall_transfer.py`**: trains R × 200, then L × 200, then standard × 400, with snapshots, checkpoints
+  and resume, then runs the frozen evaluations.
+- **`experiments/wall_analysis.py`**: walk and structure metrics per snapshot, phase-end changes, the evaluation
+  summary and `structure.svg`.
+- **Record**: `docs/iterations/019-wall-transfer.md`. No runs yet.
+- **Testing environment**: the check environment (Python 3.10, no Box2D, newer numpy) fails `tests/golden.json` and a
+  few `test_tasks016` / `test_emergent_rule` cases on HEAD too, so those failures predate this change. Rerun
+  `pytest -q tests` in `map-stdp`.
+
 ## 2026-11-05
 
 ### Changed: the modularity regimes are renamed partial, dynamic and full (user decision)

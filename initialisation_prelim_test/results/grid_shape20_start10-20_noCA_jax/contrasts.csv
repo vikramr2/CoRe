@@ -1,0 +1,34 @@
+task,contrast,p_T50,dT50,means_T50,means_frozen,dfrozen,p_frozen
+R,"A none/L/R vs one (px 0.5, lat)",nan,0.0,,,-11.079395188629618,0.8412698412698413
+R,"no latents vs latents (px 0.5, a1)",,,,,,
+R,"no latents vs latents (px 0.5, a3)",,,,,,
+R,"A none/L/R vs one (px 0.25, lat)",nan,0.0,,,-5.627781745403979,0.6904761904761905
+R,"no latents vs latents (px 0.25, a1)",,,,,,
+R,"no latents vs latents (px 0.25, a3)",,,,,,
+R,"A none/L/R vs one (px 0.005, lat)",nan,0.0,,,-19.180470542728905,0.5476190476190477
+R,"no latents vs latents (px 0.005, a1)",,,,,,
+R,"no latents vs latents (px 0.005, a3)",,,,,,
+R,"p_cross 0.5 / 0.25 / 0.005 (a1, lat)",nan,,201 / 201 / 201,109 / 130 / 76,,0.04371779725275087
+R,"p_cross 0.5 / 0.25 / 0.005 (a3, lat)",nan,,201 / 201 / 201,98 / 124 / 56,,0.10228420671553735
+L,"A none/L/R vs one (px 0.5, lat)",nan,0.0,,,-64.53630435365437,0.15079365079365079
+L,"no latents vs latents (px 0.5, a1)",,,,,,
+L,"no latents vs latents (px 0.5, a3)",,,,,,
+L,"A none/L/R vs one (px 0.25, lat)",nan,0.0,,,-22.27803502225875,0.30952380952380953
+L,"no latents vs latents (px 0.25, a1)",,,,,,
+L,"no latents vs latents (px 0.25, a3)",,,,,,
+L,"A none/L/R vs one (px 0.005, lat)",nan,0.0,,,-101.96090698182581,0.007936507936507936
+L,"no latents vs latents (px 0.005, a1)",,,,,,
+L,"no latents vs latents (px 0.005, a3)",,,,,,
+L,"p_cross 0.5 / 0.25 / 0.005 (a1, lat)",nan,,201 / 201 / 201,114 / 150 / 116,,0.4448580662229402
+L,"p_cross 0.5 / 0.25 / 0.005 (a3, lat)",nan,,201 / 201 / 201,50 / 128 / 14,,0.007521422474993261
+mix,"A none/L/R vs one (px 0.5, lat)",nan,0.0,,,-0.38809539604187115,0.30952380952380953
+mix,"no latents vs latents (px 0.5, a1)",,,,,,
+mix,"no latents vs latents (px 0.5, a3)",,,,,,
+mix,"A none/L/R vs one (px 0.25, lat)",nan,0.0,,,0.15147421902418046,1.0
+mix,"no latents vs latents (px 0.25, a1)",,,,,,
+mix,"no latents vs latents (px 0.25, a3)",,,,,,
+mix,"A none/L/R vs one (px 0.005, lat)",nan,0.0,,,0.08999641609191755,0.8412698412698413
+mix,"no latents vs latents (px 0.005, a1)",,,,,,
+mix,"no latents vs latents (px 0.005, a3)",,,,,,
+mix,"p_cross 0.5 / 0.25 / 0.005 (a1, lat)",nan,,401 / 401 / 401,-15 / -15 / -16,,0.43171052342907823
+mix,"p_cross 0.5 / 0.25 / 0.005 (a3, lat)",nan,,401 / 401 / 401,-16 / -15 / -15,,0.3295589610751879

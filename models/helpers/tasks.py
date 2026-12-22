@@ -20,21 +20,26 @@ class Task:
     n_ctrl: int
     episodes: int  # default training length (M3 reporting unit: 5 seeds x episodes)
     reward: Callable  # (r, term) -> r_f of Eq. 4c
-    encoder: str  # 'cartpole' | 'grid' | 'pool' | 'fourier' (with_encoder)
+    encoder: str  # 'cartpole' | 'grid' | 'pool' | 'fourier' (with_encoder) | 'xgrid' (iteration 019)
     enc: dict = dataclasses.field(default_factory=dict)  # fitted encoder state (centers, sigma, normalisation)
+    a_split: bool = False  # iteration 019: ONE action community of n_actions x ACTION_SIZE neurons, read out in halves
 
     @property
     def sizes(self):
+        if self.a_split:
+            return (self.n_ctrl, *LATENTS, ACTION_SIZE * self.n_actions)
         return (self.n_ctrl, *LATENTS, *(ACTION_SIZE,) * self.n_actions)
 
     @property
     def roles(self):
-        return "C" + "L" * len(LATENTS) + "A" * self.n_actions
+        return "C" + "L" * len(LATENTS) + "A" * (1 if self.a_split else self.n_actions)
 
     def stim(self, o, m, roles):
         """v(o) over the controller neurons."""
         if self.encoder == "cartpole":
             return core.cartpole_stimulus(o, m, roles)
+        if self.encoder == "xgrid":
+            return xgrid_stimulus(o, m, roles)
         if self.encoder == "fourier":
             e = self.enc
             return core.fourier_stimulus(unit(o, e["lo"], e["hi"]), e["C"], m, roles, e["onoff"], e["bias"])
@@ -150,3 +155,79 @@ def critic_layer(task, spec):
     lo, hi = (np.array(x, float) for x in FOURIER_BOUNDS[task.env_id])
     C = core.fourier_coeffs(len(lo), a[0], a[1])
     return lambda o: core.fourier_features(unit(o, lo, hi), C, a[2], a[3])
+
+
+# Iteration 019 (Proposal): the wall-transfer experiment (experiments/wall_transfer.py). Kept out of TASKS so the
+# registry-wide loops (basic --summary, --fidelity) and every existing run are untouched; Agent looks tasks up in
+# ALL_TASKS.
+XGRID_N, XGRID_NX, XGRID_SCALE = 6, 4, (2.4, 0.21, 3.5)  # th / thd grid, x bands, scales of (x, th, thd)
+
+
+def xgrid_stimulus(o, m, roles, n=XGRID_N, nx=XGRID_NX, scale=XGRID_SCALE):
+    """Conjunctive Gaussian RFs on an nx x n x n grid over (x / 2.4, theta / 0.21, theta_dot / 3.5) clipped to [-1, 1],
+    sigma = the grid spacing per dimension (theta, theta_dot: 0.4 as cartpole_stimulus; x: 2 / (nx - 1)). Controller
+    neuron order is x-major: the first nx // 2 bands (n^2 neurons each) lie at x < 0, the rest at x > 0. v sums to 1;
+    the exponent is shifted by its minimum (finite far from every center)."""
+    o = np.asarray(o, float)
+    z = np.clip(np.array([o[0], o[2], o[3]]) / scale, -1, 1)
+    gx, g = np.linspace(-1, 1, nx), np.linspace(-1, 1, n)
+    c = np.stack(np.meshgrid(gx, g, g, indexing="ij"), -1).reshape(-1, 3)
+    s = np.array([2 / (nx - 1), 2 / (n - 1), 2 / (n - 1)])
+    d = (((c - z) / s) ** 2).sum(1) / 2
+    b = np.exp(-(d - d.min()))
+    v = np.zeros(len(m))
+    v[roles[m] == "C"] = b / b.sum()
+    return v
+
+
+class CartPoleWall(gym.Wrapper):
+    """CartPole-v1 with a reflecting wall at the centre line x = 0 (iteration 019). side 'R': the cart starts on the
+    left half, x0 ~ -U(x0_lo, x0_hi), and only rightward pushes bring it to the centre; 'L': the mirror image; 'mix':
+    R or L 50/50 per episode. Elastic wall: after a step that crosses x = 0, x -> -x and x_dot -> -x_dot (pole
+    unchanged).
+    Termination (|x| > 2.4 on the outer edge, |theta| > 12 deg), reward and the 500-step limit are CartPole-v1's. Every
+    draw is from the environment's own np_random (seeded by reset(seed)), never the agent's rng. info['side'] is the
+    episode's side, info['bounce'] marks a reflected step."""
+
+    # gym.make checks the entry point's class-level metadata, which gym.Wrapper only defines per instance
+    metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 50}
+
+    def __init__(self, side="mix", x0=(0.2, 1.2)):
+        assert side in ("R", "L", "mix"), side
+        super().__init__(gym.make("CartPole-v1"))
+        self.side, self.x0, self.cur = side, x0, None
+
+    def _sign(self):
+        return -1.0 if self.cur == "R" else 1.0  # the half the cart lives on
+
+    def reset(self, *, seed=None, options=None):
+        _, info = self.env.reset(seed=seed, options=options)
+        u = self.env.unwrapped
+        self.cur = self.side if self.side != "mix" else ("R" if u.np_random.random() < 0.5 else "L")
+        st = np.array(u.state, float)
+        st[0] = self._sign() * u.np_random.uniform(*self.x0)
+        u.state = st
+        return st.astype(np.float32), info | {"side": self.cur}
+
+    def step(self, action):
+        o, r, term, trunc, info = self.env.step(action)
+        u = self.env.unwrapped
+        st = np.array(u.state, float)
+        if self._sign() * st[0] < 0:
+            st[0], st[1] = -st[0], -st[1]
+            u.state = st
+            o = st.astype(np.float32)
+            info = info | {"bounce": True}
+        return o, r, term, trunc, info | {"side": self.cur}
+
+
+WALL_ENVS = {"R": "CartPoleWallR-v0", "L": "CartPoleWallL-v0", "mix": "CartPoleWallMix-v0", "std": "CartPole-v1"}
+for _side, _id in WALL_ENVS.items():
+    if _side != "std" and _id not in gym.registry:
+        gym.register(_id, entry_point=CartPoleWall, kwargs=dict(side=_side))
+
+# One controller over (x, theta, theta_dot), two latents, ONE action community of 2 x 16 neurons read out in halves
+# (left = first 16, right = last 16); the environment is chosen per phase by experiments/wall_transfer.py.
+XTASKS = {"CartPoleX1A": Task("CartPole-v1", 2, XGRID_NX * XGRID_N ** 2, 200, TASKS["CartPole"].reward, "xgrid",
+                              a_split=True)}
+ALL_TASKS = TASKS | XTASKS

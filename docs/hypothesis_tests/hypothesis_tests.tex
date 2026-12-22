@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tcolorbox}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\graphicspath{{figs/}}
+
+\newcommand{\pc}{p_{\mathrm{cross}}}
+\newcommand{\Tf}{T_{50}}
+\newenvironment{hyp}{\par\smallskip\noindent\begin{minipage}{\linewidth}\leftskip=1.2em\rightskip=1.2em\itshape}%
+{\par\end{minipage}\par\smallskip}
+\newcommand{\status}[1]{\par\noindent\textbf{Status:} #1\par}
+\newcommand{\interp}{\begin{tcolorbox}[colback=white,colframe=black!35,title={\small Interpretation (Himanshu)},
+  fonttitle=\small\bfseries,coltitle=black,colbacktitle=black!8,height=4.2cm]\end{tcolorbox}}
+
+\title{CoRe / Map-STDP: formal hypotheses, tests and results\\[0.3em]
+\large figures, statistics and tables; interpretations to be added}
+\author{Himanshu (design) \quad --- \quad compiled 11 Nov 2026, branch \texttt{theoretical\_approach}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Every run is model v4 on the flow engine in the \emph{dynamic} regime (map term on, $\lambda=0.05$;
+\texttt{--rule emergent --td-norm 0.04 --p-cc 0 --beta-kappa 0.01 --beta-max 16 --eta 5}). Communities: controller $C$,
+latents $L_1,L_2$, action community or communities $A$. $\pc$ = initial connection probability between different
+modules (within a module $0.5$; $C\to L/A$ routing $0.3$, exempt from the map term). Statistics: two-sided
+Mann--Whitney between groups, Kruskal--Wallis across the three $\pc$, paired Wilcoxon over seeds; uncorrected. With 5
+seeds the smallest Mann--Whitney $p$ is $0.008$ and the smallest paired Wilcoxon $p$ is $0.0625$. Full tables of every
+metric and test are in the appendices.
+
+\tableofcontents
+\listoffigures
+
+%=====================================================================================================
+\section*{Glossary of measures}
+\addcontentsline{toc}{section}{Glossary of measures}
+\begin{description}[leftmargin=1.2em,style=nextline]
+  \item[$T_{25}, T_{50}, T_{75}$] episodes until the 20-episode running mean of the return first reaches 25 / 50 / 75\,\%
+        of the 2000-step cap; ``solved'' $=T_{50}$ reached ($T_{50}=20$ is the earliest possible); unsolved runs count as
+        phase length $+1$ in tests and medians.
+  \item[frozen, in band] frozen test: 50 episodes with plasticity off on the final network; mean return, and mean
+        fraction of steps with $|\theta|\leq5^\circ$. ``Kept'' $=$ in band $\geq0.5$.
+  \item[$L_W$] map equation (bits) of $W$'s own walk ($T=W/d$, uniform teleportation $\alpha=0.2$) under the
+        community partition.
+  \item[$A_{LR}$] share of $A$'s internal weight that runs between its L blocks and its R blocks (chance $\approx0.37$).
+  \item[A parts, into C, block shares] share of the total weight between $A$'s parts, into the controller, and per
+        module-block class (within, $C\to A$, $C\to L$, $A\leftrightarrow A$, $A\leftrightarrow L$, $L\leftrightarrow L$).
+  \item[persist$_c$] mean over $c$'s neurons of the share of their outgoing weight that stays inside $c$.
+  \item[$\mathrm{pref}_{L_k}$] $(w_{L_k\to A\text{-}R}-w_{L_k\to A\text{-}L})/(w_{L_k\to A\text{-}R}+w_{L_k\to A\text{-}L})$;
+        ``to A'' $=$ share of $L_k$'s outgoing weight that goes to $A$.
+  \item[$D$, $p_g$, $P$] stimulus-driven walk on a set of task states: map equation $D$, visit share $p_g$ of group $g$,
+        readout policy $P$.
+  \item[dist$_{LA}$] transfer test: $\|B_{LA}-B_{LA}^{\text{source}}\|_F/\|B_{LA}^{\text{source}}\|_F$ with $B[b,a]$ the mean
+        outgoing weight share from community $a$ to $b$, on $L_1,L_2,A_1,A_2$; dist\_init against the run's own episode 0.
+  \item[corr$_{LA}$, NMI] Pearson correlation of $L/A$ synapse weights with the source; NMI of Louvain communities of
+        the $L/A$ subgraph with the source's (nmi\_ref) and with the intended $L_1,L_2,A_1,A_2$ (nmi\_intended).
+  \item[auc, final] transfer test: mean training return over all episodes, and over the last 100.
+\end{description}
+
+%=====================================================================================================
+\part{Initialisation hypotheses (pushed-stick ablations)}
+
+\section{Test bench}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{task_stick.png}
+\caption[Pushed-stick task]{Pushed-stick task. A: stick on a pivot, push $\perp$ at $\tfrac34$ length (3 strengths),
+elastic wall at vertical (R, L phases), stones, $\pm5^\circ$ band. B: the three sub-tasks R, L, mixed. C: controller grid,
+latents and the readout of $A$'s 7 blocks per sub-task. D: reward and episode rules. Starts shown are the unshaped
+version ($50$--$80^\circ$); the shaped grid uses $10$--$20^\circ$.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{ablation_unshaped.png}
+\caption[Ablation grid, unshaped]{Ablation grid (unshaped version). A: initial connection probability between modules
+for $\pc=0.5,0.25,0.005$ (rows post, columns pre). B: the four architectures ($A$ one or split $\times$ latents on or
+off). C: the three sub-tasks. D: run counts and measures.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{ablation_shaped.png}
+\caption[Ablation grid, shaped]{Ablation grid (shaped version, JAX engine): as the previous figure, with reward
+shaping $c=20$, $\Phi=1-|\theta|/90^\circ$, and starts $|\theta_0|\in[10^\circ,20^\circ]$.}
+\end{figure}
+
+\paragraph{Versions run.}
+\begin{itemize}
+  \item Unshaped grid (NumPy, 180 runs): starts $50$--$80^\circ$, no shaping.
+  \item Shaped grid (JAX, 180 runs): shaping $c=20$, starts $10$--$20^\circ$.
+  \item Sequential run (NumPy, 5 seeds): one network R $\to$ L $\to$ mixed, $A$ one community, $\pc=0.05$, unshaped.
+  \item Sparsity pilot (NumPy, seed 0): shaping $c\in\{0,20,50\}$ $\times$ start ranges (Table~\ref{tab:pilot}).
+  \item No-$C\to A$ grids (JAX, $2\times90$ runs): shaped grid with $C\to A$ removed and $C\to L$ at 0.6, with and without $L\to A$ exempt from the map term (Section~\ref{sec:h14b}).
+\end{itemize}
+
+%=====================================================================================================
+\section{H1.1 --- Global separation and convergence}\label{sec:h11}
+\begin{hyp}
+Global separation of components allows for faster convergence across all of the stick tasks (R, L, mixed).
+\end{hyp}
+\paragraph{Test.} The $\pc$ factor ($0.5$, $0.25$, $0.005$) within each $A$ / latents cell: Kruskal--Wallis on $\Tf$ and on
+the frozen return (rows ``p\_cross 0.5 / 0.25 / 0.005'' in the contrast tables, Appendix~\ref{app:shaped},
+\ref{app:unshaped}). Figures~\ref{fig:box}--\ref{fig:struct}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_shaped_box.png}
+\caption[Shaped grid: frozen return and $T_{50}$]{Shaped grid. Top row: frozen-test return (50 episodes); bottom row:
+episodes to the 50\,\% criterion ($T_{50}$; phase length $+1$ = never). Columns: R, L, mixed. Box = 5 seeds of one
+group (median, quartiles; dots = seeds). Colour: blue $A$ one community, orange $A$ split; filled = with latents,
+hatched = no latents. Groups along $x$: $\pc$.}\label{fig:box}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_shaped_curves.pdf}
+\caption[Shaped grid: learning curves]{Shaped grid learning curves. $x$: episode; $y$: training return, 20-episode
+running mean, averaged over 5 seeds. Colour: $A$ one community (blue) / split (orange). Line style: $\pc$ 0.5 solid, 0.25
+dashed, 0.005 dotted. Rows: with / without latents; columns: R, L, mixed.}\label{fig:curves}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_shaped_inband.pdf}
+\caption[Shaped grid: frozen time in band]{Shaped grid, frozen test. $y$: fraction of steps in the $\pm5^\circ$ band, one
+marker per seed. Colour: $A$ one (blue) / split (orange); open circle = with latents, cross = no latents; dashed line =
+0.5 (kept threshold). Columns: R, L, mixed.}\label{fig:inband}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_shaped_structure.pdf}
+\caption[Shaped grid: structure at the end]{Shaped grid, final network. Rows: $L_W$ (bits), $A_{LR}$, share of $W$ into
+$C$; one marker per seed. Colour: $A$ one (blue) / split (orange); open circle = with latents, cross = no latents.
+Columns: R, L, mixed; groups along $x$: $\pc$.}\label{fig:struct}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_unshaped_box.png}
+\caption[Unshaped grid: frozen return and $T_{50}$]{Unshaped grid; layout and symbols as Figure~\ref{fig:box}.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_unshaped_curves.pdf}
+\caption[Unshaped grid: learning curves]{Unshaped grid learning curves; layout and symbols as
+Figure~\ref{fig:curves}.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_unshaped_structure.pdf}
+\caption[Unshaped grid: structure at the end]{Unshaped grid, final network; layout and symbols as
+Figure~\ref{fig:struct}.}
+\end{figure}
+
+\paragraph{Results (numbers).}
+\begin{itemize}
+  \item Shaped, R: $\Tf=20$ in all 60 runs; Kruskal--Wallis on $\Tf$ not defined (no variance); frozen return $p=0.012$
+        to $0.28$ across cells.
+  \item Shaped, L: mean $\Tf$ per $\pc$ (0.5 / 0.25 / 0.005): one $A$, latents 22 / 22 / 21 ($p=0.30$); one $A$, no
+        latents 26 / 28 / 22 ($p=0.043$); split, latents 21 / 23 / 22 ($p=0.43$); split, no latents 25 / 25 / 23
+        ($p=0.42$).
+  \item Shaped, mixed: one $A$, latents 231 / 248 / 221 ($p=0.91$); one $A$, no latents 278 / 328 / 342 ($p=0.16$);
+        split, latents 135 / 68 / 42 ($p=0.007$); split, no latents 141 / 190 / 67 ($p=0.008$). Frozen return, one $A$:
+        1157 / 1428 / 356 ($p=0.11$) and 1825 / 1452 / 309 ($p=0.021$); split: 1113 / 1118 / 1705 ($p=0.69$) and
+        1779 / 1870 / 1663 ($p=0.36$).
+  \item Unshaped: R 52/60 solved, L and mixed 0/120 (Appendix~\ref{app:unshaped}).
+\end{itemize}
+\interp
+
+%=====================================================================================================
+\section{H1.2 --- Action separation within a globally separated regime}\label{sec:h12}
+\begin{hyp}
+Given a global separation regime, separating your action communities yields faster convergence (within tasks, and
+during sequential learning / mixing of tasks).
+\end{hyp}
+\paragraph{Test.} $A$ split vs.\ one at each $\pc$ and latents setting: Mann--Whitney on $\Tf$ and the frozen return (rows
+``A none/L/R vs one'' in the contrast tables). Sequential learning: the R $\to$ L $\to$ mixed run
+(Figure~\ref{fig:seq}, Appendix~\ref{app:seq}); it exists only for one $A$, unshaped. Figures~\ref{fig:box}--\ref{fig:inband}.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$\pc$ & latents & $\Delta\Tf$ (split $-$ one) & $p$ & $\Delta$ frozen return & $p$ \\
+\midrule
+0.5   & yes & $-96$  & 0.14  & $-43$   & 0.42 \\
+0.5   & no  & $-137$ & 0.056 & $-47$   & 1.0 \\
+0.25  & yes & $-180$ & 0.008 & $-310$  & 0.42 \\
+0.25  & no  & $-138$ & 0.056 & $+418$  & 0.22 \\
+0.005 & yes & $-178$ & 0.012 & $+1349$ & 0.056 \\
+0.005 & no  & $-275$ & 0.011 & $+1354$ & 0.032 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small Shaped grid, mixed task. R and L rows: Appendix~\ref{app:shaped}.}
+\end{center}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{seq_stick.pdf}
+\caption[Sequential run R $\to$ L $\to$ mixed]{Sequential run (one network, R $\to$ L $\to$ mixed, $A$ one community,
+$\pc=0.05$, unshaped). Left: training return (20-episode running mean). Then $L_W$, $A_{LR}$ and persistence of $A$ at
+each snapshot (dots). Colour = seed 0--4 (legend); the same colour is the same network in every panel. Dashed verticals:
+phase boundaries (R, L, mixed).}\label{fig:seq}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{structure_stick_seq.png}
+\caption[Sequential run: weight structure at phase ends]{Sequential run, mean of 5 seeds. Top: weight between the 7
+groups ($C$ halves $\theta<0$/$\theta>0$, $L_1$, $L_2$, $A$ none/L/R) at each phase end; arrow width = share of total
+weight; node shade and \% = within-group weight. Bottom: change from the previous phase end (red more, blue less, in
+percentage points).}
+\end{figure}
+
+\paragraph{Results (numbers).} Shaped, mixed, all 30 runs per arm: split $A$ solved 30/30, kept 26/30; one $A$ solved 23/30,
+kept 18/30. Medians of $\Tf$ per cell: Table in Section~\ref{sec:h13}. Sequential run: R solved in 4/5 seeds; L and
+mixed 0/5.
+\interp
+
+%=====================================================================================================
+\section{H1.3 --- Capacity: single vs.\ separated action community}\label{sec:h13}
+\begin{hyp}
+We can find the capacity of single-community-type learning vs.\ the separated-action-community-type learning.
+\end{hyp}
+\paragraph{Test.} Runs solved and kept per $A$ partition across the sub-tasks with 4 action groups on one side (R), 7 on
+one side (L) and 7 on both sides (mixed); $A_{LR}$ at the end (Figure~\ref{fig:struct}).
+
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+$\pc$ & $A$ & latents & solved & $\Tf$ median (reached) & kept & frozen in band & $A_{LR}$ \\
+\midrule
+0.5   & one   & yes & 4/5 & 202 & 3/5 & 0.63 & 0.12 \\
+0.5   & one   & no  & 5/5 & 296 & 5/5 & 0.95 & 0.15 \\
+0.5   & split & yes & 5/5 & 78  & 3/5 & 0.61 & 0.02 \\
+0.5   & split & no  & 5/5 & 105 & 5/5 & 0.94 & 0.01 \\
+0.25  & one   & yes & 5/5 & 275 & 4/5 & 0.76 & 0.16 \\
+0.25  & one   & no  & 4/5 & 314 & 4/5 & 0.77 & 0.17 \\
+0.25  & split & yes & 5/5 & 69  & 3/5 & 0.61 & 0.02 \\
+0.25  & split & no  & 5/5 & 232 & 5/5 & 0.96 & 0.01 \\
+0.005 & one   & yes & 3/5 & 95  & 1/5 & 0.25 & 0.21 \\
+0.005 & one   & no  & 2/5 & 252 & 1/5 & 0.23 & 0.28 \\
+0.005 & split & yes & 5/5 & 41  & 5/5 & 0.89 & 0.00 \\
+0.005 & split & no  & 5/5 & 64  & 5/5 & 0.91 & 0.00 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small Shaped grid, mixed task. R and L: every run solved and kept in both partitions.}
+
+\smallskip
+\begin{tabular}{lccc}
+\toprule
+$A$ partition & R (4 groups, one side) & L (7 groups, one side) & mixed (7 groups, both sides) \\
+\midrule
+one community & 30/30 kept & 30/30 kept & 18/30 kept (23/30 solved) \\
+split none/L/R & 30/30 kept & 30/30 kept & 26/30 kept (30/30 solved) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Results (numbers).} $A_{LR}$ at the end, one $A$: R $0.37$--$0.44$, L $0.32$--$0.44$, mixed $0.12$--$0.28$;
+split: $\leq0.02$ in every task.
+\interp
+
+%=====================================================================================================
+\section{H1.4 --- Latents: action biases, and removing them}\label{sec:h14}
+\begin{hyp}
+Does explicit separation cause $L_1$, $L_2$ to bias to different action states? What happens when we remove the
+latents?
+\end{hyp}
+\paragraph{Test.} (a) $\mathrm{pref}_{L_1},\mathrm{pref}_{L_2}$ and the latents' output share to $A$ at episode 0 and at the
+end, per run (Figure~\ref{fig:lat}; table ``Latents $\to$ actions'' in Appendix~\ref{app:shaped}); different action states
+$=$ opposite signs. (b) Latents on vs.\ off: rows ``no latents vs latents'' in the contrast tables.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_shaped_latents.pdf}
+\caption[Shaped grid: latent preferences]{Shaped grid, runs with latents. Top: $\mathrm{pref}_{L_k}$ at episode 0 ($x$)
+vs.\ end ($y$), one marker per latent per run. Bottom: share of the latent's output that goes to $A$, episode 0 vs.\ end.
+Colour: $\pc$; circle $A$ one community, triangle $A$ split; grey line $y=x$. Columns: R, L, mixed.}\label{fig:lat}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_unshaped_latents.pdf}
+\caption[Unshaped grid: latent preferences]{Unshaped grid; layout and symbols as Figure~\ref{fig:lat}.}
+\end{figure}
+
+\paragraph{Results (numbers).}
+\begin{itemize}
+  \item Share of latent output to $A$: $0.23$--$0.24$ at episode 0 $\to$ $0.01$--$0.05$ at the end ($\pc=0.5,0.25$);
+        $0.03\to0.000$ ($\pc=0.005$).
+  \item Mean $|\mathrm{pref}|$ start $\to$ end: $0.02$--$0.04\to0.02$--$0.04$ ($\pc=0.5,0.25$; mixed split $0.25$:
+        $0.04\to0.37$); $0.67\to0.62$--$0.64$ ($\pc=0.005$).
+  \item Opposite-sign $L_1$/$L_2$ at the end: 0--2 of 5 runs per cell.
+  \item Latents off vs.\ on, mixed $\Delta\Tf$ (no latents $-$ latents): one $A$ $+47$ ($p=0.55$), $+80$ ($0.22$), $+121$
+        ($0.27$); split $+5$ ($0.40$), $+123$ ($0.008$), $+24$ ($0.008$) for $\pc=0.5,0.25,0.005$. Kept, mixed: 19/30
+        with latents, 25/30 without.
+  \item R and L, frozen return no latents $-$ latents: $-4$ to $-20$ ($p=0.008$--$0.42$).
+\end{itemize}
+
+\subsection{H1.4b --- No $C\to A$, stronger $C\to L$: do preferences arise?}\label{sec:h14b}
+\begin{hyp}
+Eliminate the $C\to A$ connection but strengthen the $C\to L$ connection, and see if preferences arise (same setting as
+the first test).
+\end{hyp}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{noca_schematic.pdf}
+\caption[No-$C\to A$ variants]{Wiring of the follow-up grids. Left: original. Middle: no $C\to A$ synapses, $C\to L$ at
+probability 0.6; $L\to A$ (probability $\pc$) subject to the map term. Right: the same with $L\to A$ exempt from the map
+term (\texttt{--exempt-la}). Arrow width: connection probability.}
+\end{figure}
+\paragraph{Set-up.} The shaped grid (shaping $c=20$, starts $10$--$20^\circ$) with latents always on:
+$\pc\in\{0.5,0.25,0.005\}\times A$ one or split $\times$ R, L, mixed $\times$ 5 seeds $=90$ runs per wiring, two wirings
+(no $C\to A$; no $C\to A$ with $L\to A$ exempt). Measures as in H1.4. Each controller neuron's outgoing weights sum to 1,
+so each $C\to L$ synapse starts $\approx1.4\times$ the original weight. Full tables: Appendices~\ref{app:noca},
+\ref{app:nocaex}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_wiring_compare.pdf}
+\caption[Three wirings compared]{Shaped grid, runs with latents, three wirings (groups along $x$; within each, column
+pairs left to right $\pc$ 0.5, 0.25, 0.005). Rows: mean $|\mathrm{pref}|$ of $L_1,L_2$ at the end; share of the
+latents' output going to $A$ at the end; frozen time in band. One open circle per run. Colour: $A$ one (blue) / split
+(orange). Columns: R, L, mixed.}\label{fig:wiring}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.92\linewidth]{grid_pref_signs.pdf}
+\caption[Latent preferences: $L_1$ vs.\ $L_2$]{$\mathrm{pref}_{L_1}$ ($x$) vs.\ $\mathrm{pref}_{L_2}$ ($y$) at the end,
+one marker per run. Rows: wiring (original; no $C\to A$; no $C\to A$, $L\to A$ exempt). Columns: R, L, mixed.
+Colour: $\pc$; circle $A$ one community, triangle $A$ split. Quadrants: same sign (top right, bottom left) vs.\ opposite
+sign.}\label{fig:signs}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_noCA_box.png}
+\caption[No $C\to A$: frozen return and $T_{50}$]{No $C\to A$ wiring; layout and symbols as Figure~\ref{fig:box}
+(latents always on).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_noCA_exLA_box.png}
+\caption[No $C\to A$, $L\to A$ exempt: frozen return and $T_{50}$]{No $C\to A$ wiring with $L\to A$ exempt; layout and
+symbols as Figure~\ref{fig:box} (latents always on).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_noca_curves.pdf}
+\includegraphics[width=\linewidth]{grid_nocaex_curves.pdf}
+\caption[No $C\to A$: learning curves]{Learning curves, top: no $C\to A$; bottom: no $C\to A$, $L\to A$ exempt. Symbols
+as Figure~\ref{fig:curves}.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grid_nocaex_latents.pdf}
+\caption[No $C\to A$, $L\to A$ exempt: preferences start vs.\ end]{No $C\to A$, $L\to A$ exempt; layout and symbols as
+Figure~\ref{fig:lat}.}
+\end{figure}
+
+\paragraph{Results (numbers).}
+\begin{center}
+\scriptsize
+\begin{tabular}{lcc|ccc|ccc}
+\toprule
+ & & & \multicolumn{3}{c|}{no $C\to A$} & \multicolumn{3}{c}{no $C\to A$, $L\to A$ exempt} \\
+task & $\pc$ & $A$ & solved / kept & $|\mathrm{pref}|$ start$\to$end & to $A$ & solved / kept & $|\mathrm{pref}|$ start$\to$end & to $A$ \\
+\midrule
+R & 0.5 & one & 0 / 0 & 0.02$\to$0.02 & 0.035 & 0 / 2 & 0.02$\to$0.05 & 0.81 \\
+R & 0.5 & split & 0 / 0 & 0.02$\to$0.02 & 0.038 & 3 / 3 & 0.02$\to$0.08 & 0.56 \\
+R & 0.25 & one & 0 / 0 & 0.04$\to$0.04 & 0.021 & 1 / 3 & 0.04$\to$0.13 & 0.73 \\
+R & 0.25 & split & 0 / 0 & 0.04$\to$0.05 & 0.024 & 4 / 4 & 0.04$\to$0.13 & 0.42 \\
+R & 0.005 & one & 0 / 0 & 0.67$\to$0.78 & 0.003 & 0 / 0 & 0.67$\to$0.93 & 0.11 \\
+R & 0.005 & split & 0 / 0 & 0.67$\to$0.86 & 0.010 & 0 / 0 & 0.67$\to$0.93 & 0.10 \\
+L & 0.5 & one & 0 / 0 & 0.02$\to$0.14 & 0.036 & 0 / 0 & 0.02$\to$0.96 & 0.90 \\
+L & 0.5 & split & 0 / 0 & 0.02$\to$0.02 & 0.037 & 2 / 2 & 0.02$\to$0.72 & 0.66 \\
+L & 0.25 & one & 0 / 0 & 0.04$\to$0.13 & 0.017 & 0 / 0 & 0.04$\to$0.87 & 0.88 \\
+L & 0.25 & split & 0 / 0 & 0.04$\to$0.10 & 0.017 & 3 / 4 & 0.04$\to$0.74 & 0.68 \\
+L & 0.005 & one & 0 / 0 & 0.67$\to$0.87 & 0.011 & 0 / 0 & 0.67$\to$0.90 & 0.06 \\
+L & 0.005 & split & 0 / 0 & 0.67$\to$0.86 & 0.009 & 0 / 0 & 0.67$\to$0.92 & 0.07 \\
+mixed & 0.5 & one & 0 / 0 & 0.02$\to$0.28 & 0.045 & 0 / 0 & 0.02$\to$0.37 & 0.79 \\
+mixed & 0.5 & split & 0 / 0 & 0.02$\to$0.16 & 0.044 & 0 / 0 & 0.02$\to$0.64 & 0.78 \\
+mixed & 0.25 & one & 0 / 0 & 0.04$\to$0.10 & 0.019 & 0 / 0 & 0.04$\to$0.56 & 0.66 \\
+mixed & 0.25 & split & 0 / 0 & 0.04$\to$0.31 & 0.040 & 0 / 0 & 0.04$\to$0.56 & 0.74 \\
+mixed & 0.005 & one & 0 / 0 & 0.67$\to$0.68 & 0.011 & 0 / 0 & 0.67$\to$0.98 & 0.08 \\
+mixed & 0.005 & split & 0 / 0 & 0.67$\to$0.88 & 0.013 & 0 / 0 & 0.67$\to$0.81 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Solved / kept out of 5. ``to $A$'': share of the latents' output going to $A$ at the end (start $0.23$--$0.24$ at
+$\pc=0.5,0.25$; $0.03$ at $0.005$). Original wiring for comparison: R, L 5/5 solved and kept in every cell; to $A$
+$0.000$--$0.049$.}
+
+\begin{itemize}
+  \item Signs at the end, $L\to A$ exempt, L task ($\pc=0.5,0.25$; 20 runs): every $\mathrm{pref}_{L_1}$ and
+        $\mathrm{pref}_{L_2}$ negative (towards $A$-L), $-0.11$ to $-0.99$; opposite-sign runs 0/20.
+  \item $L\to A$ exempt, mixed ($\pc=0.5,0.25$; 20 runs): opposite-sign runs 0/20; sign towards $A$-R in 10 runs and
+        towards $A$-L in 10 (both latents).
+  \item $L\to A$ exempt, R ($\pc=0.5,0.25$): $|\mathrm{pref}|\leq0.32$; opposite-sign runs 10/20.
+  \item No $C\to A$ without exemption: no run solved; frozen time in band $0.04$--$0.16$.
+\end{itemize}
+\interp
+
+%=====================================================================================================
+\part{Transfer hypothesis}
+
+\section{H2.1 --- Transferring a learned modular structure with the controller swapped out}\label{sec:h21}
+\begin{hyp}
+Can a learned modular structure be transferred to a task with the same number of actions but with the controller
+swapped out?
+\end{hyp}
+\paragraph{Test.} Five source networks on CartPole (1500 episodes), then 1000 episodes on each of 9 two-action
+conditions with the controller's receptive fields swapped, in five arms: T (source $W$, map term on), Toff (map term
+off), sealed (only $C\to L$ plastic), S (from scratch, same seed), cont (more CartPole). Second round: Tst (structure
+only: the source's surviving synapses, $W>2\times10^{-3}$, with fresh weights $U(0.5,1.5)$ normalised per neuron, pruned
+synapses at the floor, $\beta$ reset; map term on), Tstoff (the same, map term off), S2 (from scratch, another seed:
+seed $+1000$). Measures on the $L/A$ part against the source (for S2, synapse correlations on the synapses both networks
+have); tests in Appendix~\ref{app:transfer}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{transfer_design.png}
+\caption[Transfer test design]{Transfer test design: phase 0 source network, phase 1 arms, the new tasks, the measures.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{task_cards.pdf}
+\caption[Transfer tasks]{Transfer tasks. Blue / red arrows: action 0 / action 1. Brown: stone. Text under each: actions,
+episode rules, controller input, dense and sparse reward.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_curves.pdf}
+\caption[Transfer: training return]{Transfer learning curves. First panel: source networks on CartPole, episode length
+(50-episode running mean), one line per seed. Other panels: training return (50-episode running mean) per condition; line
+= mean of 5 seeds, band = $\pm1$ sd. Colour: arm.}\label{fig:trc}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_lengths.pdf}
+\caption[Transfer: episode length]{As Figure~\ref{fig:trc}, $y$ = episode length.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_drift.pdf}
+\caption[Transfer: block distance from source]{$L/A$ block distance from the source network vs.\ episode (symmetric-log
+$y$ axis, linear below $10^{-4}$). Line = mean of 5 seeds, band = $\pm1$ sd. Colour: arm; dashed grey: cont.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_corr.pdf}
+\caption[Transfer: weight correlation with source]{$L/A$ synapse-weight correlation with the source vs.\ episode; symbols
+as the previous figure.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_LW.pdf}
+\caption[Transfer: $L_W$]{$L_W$ (bits) vs.\ episode; symbols as the previous figure.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_end.pdf}
+\caption[Transfer: end-of-run measures]{End of training (episode 1000). Rows: $L/A$ block distance from source
+(symmetric-log), $L/A$ weight correlation with source, $L_W$, frozen-test return. One open circle per seed, bar = median.
+Colour: arm; dashed grey: mean of cont.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{tr_blocks.png}
+\caption[Transfer: $L/A$ block tables]{Left: mean source $L/A$ block table $B[\text{to},\text{from}]$. Others: mean change
+(end $-$ source) per arm (T, Toff, sealed, S, Tst, Tstoff, S2, cont), averaged over conditions; colour scale shared,
+red more, blue less.}
+\end{figure}
+
+\paragraph{Results (numbers).} Source networks: last-100 training return $310\pm54$, frozen $300\pm68$, $L_W=4.26$.
+dist$_{LA}$ at the end (mean over conditions): T $\sim10^{-4}$, S $\sim10^{-4}$, cont $1.5\times10^{-4}$, sealed $0$,
+Toff $0.002$--$0.03$ (Acrobot $0.51$). Second round, means over conditions: dist$_{LA}$ Tst $\sim10^{-4}$, Tstoff
+$0.002$--$0.02$ (Acrobot $0.47$), S2 $(7.4$--$9.2)\times10^{-4}$; corr$_{LA}$ with the source T, S $1.000$, Tst and
+Tstoff $0.82$ (Acrobot Tstoff $0.27$), S2 $0.17$. Full tables: Appendix~\ref{app:transfer}.
+\interp
+
+\subsection{H2.1b --- Same seed (from the source's start) vs.\ fresh seed}\label{sec:h21b}
+\paragraph{Question.} What changes when a from-scratch network starts from the source's own initial network (S: same
+seed, so the same mask and initial weights as the source at episode 0) rather than from another seed (S2: seed $+1000$,
+its own mask and weights)? T (source $W$) and Tst (source structure, fresh weights) are shown for reference.
+\paragraph{Measures.} $L/A$ block-table distance from the source's final network and from the run's own episode 0;
+correlation of the $L/A$ within-community synapse weights with the source's final network (on the synapses both have)
+and with the run's own episode 0; $L_W$; training and frozen-test return. Tables after the figures.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{seed_blocks.pdf}
+\caption[Same vs.\ fresh seed: block tables]{Block tables $B[\text{to},\text{from}]$ over $C, L_1, L_2, A_1, A_2$ (mean
+outgoing weight share from the \emph{from} community to the \emph{to} community; numbers in the cells). Top: S start (=
+source at episode 0), source at episode 1500, S end, S2 end; bottom: S2 start, and the differences S end $-$ source, S2
+end $-$ source, S2 end $-$ S end (shared colour scale, red more, blue less). Means over 5 seeds (source) or 9
+conditions $\times$ 5 seeds (S, S2).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{seed_traj.pdf}
+\caption[Same vs.\ fresh seed: distance over training]{$L/A$ block distance vs.\ episode, left: from the source's final
+network; right: from the run's own episode 0 (symmetric-log $y$, linear below $10^{-4}$). Thin lines: one run (9
+conditions $\times$ 5 seeds); thick: mean. Colour: S (same seed) / S2 (fresh seed).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{seed_end.pdf}
+\caption[Same vs.\ fresh seed: end-of-run measures]{End of training, per condition. Rows: block distance from the source;
+from the run's own start (symmetric-log); within-community weight correlation with the source; with the run's own start;
+$L_W$; mean training return; frozen-test return. One open circle per seed, bar = median. Colour: T, Tst, S, S2.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{seed_curves.pdf}
+\caption[Same vs.\ fresh seed: learning curves]{Training return (50-episode running mean) per condition; line = mean of 5
+seeds, band = $\pm1$ sd. Colour: T, Tst, S, S2.}
+\end{figure}
+
+\input{tables/seed_compare.tex}
+\interp
+
+%=====================================================================================================
+\appendix
+\part*{Appendices: full statistics}
+\addcontentsline{toc}{part}{Appendices: full statistics}
+
+\section{Shaped grid: every group, latents table, contrasts}\label{app:shaped}
+\input{tables/grid_shaped.tex}
+
+\section{Unshaped grid: every group, latents table, contrasts}\label{app:unshaped}
+\input{tables/grid_unshaped.tex}
+
+\section{Sequential stick run (R $\to$ L $\to$ mixed)}\label{app:seq}
+\input{tables/seq_stick.tex}
+
+\section{Transfer test}\label{app:transfer}
+\input{tables/transfer.tex}
+
+\section{No $C\to A$ grid: every group, latents table, contrasts}\label{app:noca}
+\input{tables/grid_noca.tex}
+
+\section{No $C\to A$, $L\to A$ exempt grid: every group, latents table, contrasts}\label{app:nocaex}
+\input{tables/grid_nocaex.tex}
+
+\section{Sparsity pilot}\label{app:pilot}
+\begin{table}[H]\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & start $10$--$20^\circ$ & $20$--$40^\circ$ & $50$--$80^\circ$ \\
+\midrule
+random policy reaches band (L / mixed) & $0.18$ / $0.17$ & $0.04$ / $0.02$ & $0$ / $0$ \\
+L, episodes to criterion, $c=0$ & 61 & never & never \\
+L, $c=20$ & 25 & 31 & 50 \\
+L, $c=50$ & 22 & 26 & 42 \\
+mixed, $c=0$ & never & never & never \\
+mixed, $c=20$ & 103 & never & never \\
+mixed, $c=50$ & never & never & never \\
+\bottomrule
+\end{tabular}
+\caption{Sparsity pilot (seed 0, 200 episodes, 500-step cap): fraction of random-policy episodes reaching the band, and
+episodes to criterion under shaping strength $c$ and start range.}\label{tab:pilot}
+\end{table}
+
+\section{Exploratory: CartPole with a centre wall (R $\to$ L $\to$ standard)}\label{app:wall}
+\begin{figure}[H]\centering
+\includegraphics[width=.55\linewidth]{task_cards_wall.pdf}
+\caption[Wall CartPole]{CartPole with an elastic wall at $x=0$ (R episode shown). Blue / red: push left / right.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{seq_wall.pdf}
+\caption[Wall CartPole: training and structure]{Wall CartPole, one network R $\to$ L $\to$ standard, $A$ one community of
+32 (read out in halves). Left: training return (20-episode running mean). Then $L_W$, $A$ cross-half weight share and
+$\beta$ at each snapshot (dots). Colour = seed 0--4 (legend); the same colour is the same network in every panel. Dashed
+verticals: phase boundaries (R, L, standard).}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{structure_wall.png}
+\caption[Wall CartPole: weight structure at phase ends]{Wall CartPole, mean of 5 seeds: weight between $C$ halves
+($x<0$/$x>0$), $L_1$, $L_2$, $A$ left/right at each phase end (top) and the change from the previous phase end (bottom);
+symbols as in the sequential-stick structure figure.}
+\end{figure}
+\input{tables/seq_wall.tex}
+
+\end{document}

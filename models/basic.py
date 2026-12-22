@@ -216,6 +216,8 @@ def run(cfg, episodes, name=None, out=None, save_model_path=None, scales=None):
         res.update(lif=dataclasses.asdict(agent.lp))
     if cfg.backend == "mpr":
         res.update(mpr_stats=agent.mpr_stats)
+    if cfg.backend == "relu":
+        res.update(relu=dataclasses.asdict(agent.rp), relu_stats=agent.relu_stats)
     if cfg.rule != "v4":
         res.update(rule=cfg.rule, obs_tau=cfg.obs_tau, ebar=cfg.ebar, step_stat=cfg.step_stat, emergent=agent.ep_log,
                    frozen_returns=frozen_returns(agent))
@@ -235,8 +237,10 @@ def run(cfg, episodes, name=None, out=None, save_model_path=None, scales=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", choices=tuple(TASKS), default=None, help="required to train; --fidelity: default all")
-    ap.add_argument("--backend", choices=("flow", "spiking", "mpr"), default="flow",
-                    help="mpr: rates of the QIF network's MPR fixed point, no spikes (Phase B); --q-<field> overrides")
+    ap.add_argument("--backend", choices=("flow", "spiking", "mpr", "relu"), default="flow",
+                    help="mpr: rates of the QIF network's MPR fixed point, no spikes (Phase B); --q-<field> overrides;"
+                         " relu: threshold-linear rates (mapstdp.relu), --relu-theta, with --rule v4")
+    ap.add_argument("--relu-theta", type=float, default=None, help="relu: threshold in units of alpha / N")
     ap.add_argument("--heads", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--episodes", type=int, default=None, help="default: the task's (tasks.TASKS)")
@@ -312,6 +316,7 @@ def main():
                     encoder=a.encoder, critic_layer=a.critic_layer, c_ent=a.c_ent, ent_target=a.ent_target,
                     qif=qif_overrides(a) if a.engine == "qif" or a.backend == "mpr" else {}, rule=a.rule,
                     lif=lif_overrides(a) if a.engine == "lif" else {},
+                    relu={"theta": a.relu_theta} if a.backend == "relu" and a.relu_theta is not None else {},
                     lam_scale=a.lam_scale, eta_scale=a.eta_scale, obs_tau=a.obs_tau, ebar=a.ebar,
                     step_stat=a.step_stat)
     scales = None

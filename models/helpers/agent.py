@@ -7,9 +7,9 @@ import pathlib
 
 import numpy as np
 
-from mapstdp import core, lif, qif
+from mapstdp import core, lif, qif, relu
 from mapstdp import spiking as sp
-from models.helpers.tasks import TASKS, critic_layer, random_states, with_encoder
+from models.helpers.tasks import ALL_TASKS, TASKS, critic_layer, random_states, with_encoder
 
 critic_layer_fn = critic_layer  # the agent's name for it (Config has a critic_layer field)
 
@@ -50,7 +50,8 @@ FROZEN_EPIS, FROZEN_SEED = 20, 7331  # rule 'emergent': end-of-run episodes with
 SAVE_EVERY = 250  # --save-model: W snapshot every SAVE_EVERY episodes (plus episode 0 and the end)
 COUNTER_ENGINES = ("numpy", "qif", "lif")  # rule 'emergent': engines with a counter hook (Agent.counter_frame)
 EP_LOG = ("L_obs", "Mstar", "Mstar_ceiling", "e_obs", "rho", "causal_share", "clip_bind", "silent_module")
-ROUTINGS = ("exempt", "none")  # routing pairs exempt from the map term (default, derivation §4.5), or not
+ROUTINGS = ("exempt", "none", "exempt_LA")  # routing pairs exempt from the map term (default, derivation §4.5), not,
+# or routing pairs and latent -> action pairs (core.exempt_pairs; the initialisation prelim test's --exempt-la)
 LOG_EVERY = 50  # module sizes are per task (tasks.Task.sizes; CartPole 36, 16, 16, 16, 16)
 OUT = pathlib.Path(__file__).resolve().parents[2] / "experiments" / "results"  # the intermediates store
 
@@ -83,6 +84,7 @@ class Config:
     ent_target: float | None = None  # adapt c_ent toward H(P~) = ent_target log|A|
     qif: dict = dataclasses.field(default_factory=dict)  # engine='qif': qif.QIFParams overrides
     lif: dict = dataclasses.field(default_factory=dict)  # engine='lif': lif.LIFParams overrides (rule 'emergent' only)
+    relu: dict = dataclasses.field(default_factory=dict)  # backend='relu': relu.ReLUParams overrides (rule 'v4')
     rule: str = "v4"  # 'v4' | 'emergent' (Eqs. 8-12, module doc); 'v4' is the rule of models v3 and v4
     lam_scale: float = 1.0  # lambda x this, every engine (step-size matching, match_scales)
     eta_scale: float = 1.0  # task rate x this, every engine
@@ -124,7 +126,7 @@ class Agent:
     rate annealed), configured by a Config (module doc)."""
 
     def __init__(self, cfg):
-        self.cfg, self.task, self.heads, self.engine = cfg, TASKS[cfg.task], cfg.heads, cfg.engine
+        self.cfg, self.task, self.heads, self.engine = cfg, ALL_TASKS[cfg.task], cfg.heads, cfg.engine
         backend, bound = cfg.backend, cfg.readout == "diffbound"
         if cfg.encoder:  # iteration 012: controller encoder spec (tasks.with_encoder)
             self.task = with_encoder(self.task, cfg.encoder)
@@ -138,8 +140,9 @@ class Agent:
         cal = {"qif": BOUND_CAL_QIF, "lif": BOUND_CAL_LIF}.get(cfg.engine, BOUND_CAL)
         self.bound_cal = cal
         assert cfg.readout == "race" or (bound and backend == "spiking" and cal.get(cfg.heads)), "diffbound: cal H"
-        assert cfg.beta == 1.0 or backend in ("flow", "mpr") or bound, "the race has no matched sharpened policy"
-        assert not cfg.beta_kappa or backend in ("flow", "mpr") or bound, "adaptive beta: flow, mpr or diffbound"
+        rates = backend in ("flow", "mpr", "relu")
+        assert cfg.beta == 1.0 or rates or bound, "the race has no matched sharpened policy"
+        assert not cfg.beta_kappa or rates or bound, "adaptive beta: flow, mpr, relu or diffbound"
         self.c_ent, self.ent_target, self.reg_sq = cfg.c_ent, cfg.ent_target, np.zeros(2)  # task, entropy sq sums
         self.crit = critic_layer_fn(self.task, cfg.critic_layer) if cfg.critic_layer else None
         self.wmin, self.tau_e = cfg.ablate.get("wmin", WMIN), cfg.ablate.get("tau_e", TAU_E)
@@ -147,6 +150,8 @@ class Agent:
         self.stats = td_stats()
         self.W, self.m, self.roles, self.mask = core.build_network(self.task.sizes, self.task.roles, p_cc=cfg.p_cc,
                                                                    p_cross=cfg.p_cross,
+                                                                   **({"p_route": self.task.p_route} if getattr(
+                                                                       self.task, "p_route", None) else {}),
                                                                    seed=cfg.seed)
         self.K, self.backend, self.routing, self.lam = len(self.roles), backend, cfg.routing, cfg.lam
         self.eta, self.eps_h = cfg.eta or ETA, EPS_H
@@ -155,9 +160,22 @@ class Agent:
         self.readout, self.bound_n, self.bound_dl, self.bound_th = cfg.readout, 0, 0, 0.0
         self.beta, self.beta0, self.beta_kappa, self.beta_max = cfg.beta, cfg.beta, cfg.beta_kappa, cfg.beta_max
         self.r_fast = None
-        self.A = np.flatnonzero(self.roles == "A")
+        # Readout partition (iteration 019): the policy, the race groups and the Eq. 4b task credit act on (mr, rroles,
+        # Kr). It is the community partition (m, roles, K; the walk, the map term, every structure metric) itself, the
+        # same objects, unless the task has one action community read out in n_actions contiguous groups (a_split).
+        self.split = bool(getattr(self.task, "a_split", False))
+        self.mr, self.rroles, self.Kr = self.m, self.roles, self.K
+        if self.split:
+            assert backend in ("flow", "relu") and cfg.ebar == "obs" and not (cfg.c_ent or cfg.ent_target), \
+                "a_split (iteration 019): flow backend, task credit through the v4 path, no entropy term"
+            a0 = int(np.flatnonzero(self.roles == "A")[0])
+            idx, n_a = np.flatnonzero(self.m == a0), self.task.n_actions
+            self.mr = self.m.copy()
+            self.mr[idx] = a0 + np.arange(len(idx)) * n_a // len(idx)
+            self.rroles, self.Kr = np.r_[self.roles[:a0], ["A"] * n_a], self.K - 1 + n_a
+        self.A = np.flatnonzero(self.rroles == "A")
         self.ctrl = self.roles[self.m] == "C"
-        self.groups = [np.flatnonzero(self.m == a) for a in self.A]
+        self.groups = [np.flatnonzero(self.mr == a) for a in self.A]
         self.race_groups = sp.head_groups(self.groups, cfg.heads, len(self.m))
         self.rng = np.random.default_rng(cfg.seed)
         n_u = self.ctrl.sum() if self.crit is None else len(self.crit(held_out_obs(1, task=self.task)[0]))
@@ -172,6 +190,11 @@ class Agent:
             assert cfg.heads == 1 and cfg.readout == "race", "mpr: no spikes"
             self.qp = qif.QIFParams(**{**qif.MPR_POINT, **cfg.qif})
             self.mpr_stats = dict(n=0, it=0, fallback=0, failed=0)
+        self.rp = None
+        if backend == "relu":  # threshold-linear rates (mapstdp.relu): the flow engine's walk with a ReLU neuron
+            assert cfg.heads == 1 and cfg.rule == "v4", "relu: rates (no heads), task credit through the v4 path"
+            self.rp = relu.ReLUParams(**cfg.relu)
+            self.relu_stats = dict(n=0, it=0, active=0.0, unconverged=0)
         if cfg.engine == "qif":  # own rng stream: the default path draws nothing extra
             self.qp, self.qrng = qif.QIFParams(**cfg.qif), np.random.default_rng((cfg.seed, QIF_SEED))
             M = qif.n_neurons(len(self.m), self.m, self.roles, self.qp)
@@ -204,6 +227,14 @@ class Agent:
         """The frame's flow pi: the n-hop flow (Eq. 1a; flow and spiking backends), or for backend='mpr' the normalised
         neuron-level MPR fixed point r* / sum r* over the E neurons (qif.rates; warm: start from and keep the training
         walk's previous solution). Counts the solver's iterations, fallbacks and failures in self.mpr_stats."""
+        if self.backend == "relu":  # warm: start from (and keep) the training walk's previous rates
+            pi, info = relu.walk(self.W, v, self.rp, ALPHA, r0=self.r_warm if warm else None)
+            if warm:
+                self.r_warm = info["r"]
+            st = self.relu_stats
+            st["n"], st["it"], st["active"] = st["n"] + 1, st["it"] + info["it"], st["active"] + info["active"]
+            st["unconverged"] += not info["converged"]
+            return pi
         if self.backend != "mpr":
             return core.flow(self.W, v, ALPHA, N_HOPS)
         r, _, info = qif.rates(self.W, v, self.qp, self.m, self.roles, r0=self.r_warm if warm else None)
@@ -225,10 +256,10 @@ class Agent:
         Returns pi, kappa (flow: expected pairings J = T * pi; spiking: covariance pairings / total spikes) and the
         action index into A (flow: sampled from Eq. 1d / 1e; spiking: race after burn-in, uniform if silent)."""
         W = self.W
-        if self.backend in ("flow", "mpr"):
+        if self.backend in ("flow", "mpr", "relu"):
             pi = self.walk(v, warm=True)
-            p = np.bincount(self.m, pi, self.K)
-            return pi, W / W.sum(0) * pi, int(self.rng.choice(len(self.A), p=core.policy(p, self.roles, self.beta)))
+            p = np.bincount(self.mr, pi, self.Kr)
+            return pi, W / W.sum(0) * pi, int(self.rng.choice(len(self.A), p=core.policy(p, self.rroles, self.beta)))
         if self.rule == "emergent":
             S, kraw, c = self.counter_frame(v, self.rng)
         else:
@@ -359,7 +390,7 @@ class Agent:
         """pre_td_updates of rule 'v4' (Eqs. 4, 4b, 4d, 4e, 4h; the order tests/golden.json locks)."""
         p, q, JK, _ = core.module_stats(self.W, pi, self.m, self.K)
         reg = self.entropy_term(pi, kappa) if self.c_ent else None
-        e = core.eligibility_step(e, self.W, kappa, pi, self.m, self.roles, self.A[a], self.tau_e, self.beta)
+        e = core.eligibility_step(e, self.W, kappa, pi, self.mr, self.rroles, self.A[a], self.tau_e, self.beta)
         if self.lam > 0:
             g = core.modulator(p, q, self.roles, routing=self.routing)
             if self.la_beta > 0:
@@ -557,7 +588,7 @@ class Agent:
         task-term |delta|, critic V range, share of synapses at the weight bounds, and on the held-out stimuli the
         mean Eq. 1d policy, its mean entropy (bits) and the mean largest action probability."""
         st, n = self.stats, max(self.stats["n"], 1)
-        P = np.array([core.policy(np.bincount(self.m, self.walk(v), self.K), self.roles,
+        P = np.array([core.policy(np.bincount(self.mr, self.walk(v), self.Kr), self.rroles,
                                   self.beta) for v in self.held])
         w = self.W[self.mask]
         out = dict(td_abs=st["td_abs"] / n, td_rms=float(np.sqrt(st["td_sq"] / n)), td_task_abs=st["td_task_abs"] / n,
@@ -580,9 +611,9 @@ class Agent:
         for v in self.held:
             pi = self.walk(v)
             p, q, JK, _ = core.module_stats(W, pi, m, self.K)
-            rows.append([core.map_equation(p, q, pi), q[self.roles == "C"][0], p[self.A].sum(),
+            rows.append([core.map_equation(p, q, pi), q[self.roles == "C"][0], p[self.roles == "A"].sum(),
                          core.j_route(JK, self.roles)])
-            P1d.append(core.policy(p, self.roles, self.beta))
+            P1d.append(core.policy(np.bincount(self.mr, pi, self.Kr) if self.split else p, self.rroles, self.beta))
         out: dict = dict(zip(("D", "q_C", "p_A", "J_route"), np.mean(rows, 0).tolist()))
         out.update(persist_C=float(persist[self.roles == "C"].mean()),
                    persist_LA=float(persist[self.roles != "C"].mean()), persist=persist.tolist(),

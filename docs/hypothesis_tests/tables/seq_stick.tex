@@ -1,0 +1,107 @@
+Seeds: 0, 1, 2, 3, 4. Phases: R $\times$ 200 (snapshot every 50), L $\times$ 200 (snapshot every 50), mix $\times$ 400 (snapshot every 100).
+
+\paragraph*{Training returns}
+Return = steps in the $\pm$5$^\circ$ band minus push costs. Mean over each phase's episodes and over its last 50 (mean $\pm$ sd over seeds).
+
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lll}
+\toprule
+\textbf{phase} & \textbf{all episodes} & \textbf{last 50} \\
+\midrule
+\endhead
+1: R (200) & 1185.501 $\pm$ 665.476 & 1521.145 $\pm$ 850.400 \\
+2: L (200) & -\allowbreak{}0.140 $\pm$ 0.105 & -\allowbreak{}0.178 $\pm$ 0.124 \\
+3: mix (400) & 17.491 $\pm$ 37.455 & 126.420 $\pm$ 280.010 \\
+\bottomrule
+\end{longtable}}
+\paragraph*{Convergence}
+Episodes into each phase until the mean return over 20 consecutive episodes first reaches 50\% of the phase's best possible return (50\% of max\_steps steps in the band); 'not reached' counts as the phase length. Mean $\pm$ sd over seeds, and how many seeds reached it.
+
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lll}
+\toprule
+\textbf{phase} & \textbf{episodes to criterion} & \textbf{seeds reaching it} \\
+\midrule
+\endhead
+1: R (200) & 83.000 $\pm$ 65.696 & 4 /\allowbreak{} 5 \\
+2: L (200) & 200.000 $\pm$ 0.000 & 0 /\allowbreak{} 5 \\
+3: mix (400) & 400.000 $\pm$ 0.000 & 0 /\allowbreak{} 5 \\
+\bottomrule
+\end{longtable}}
+\paragraph*{Structure and walk at each phase end}
+Mean $\pm$ sd over seeds; $\Delta$ = change from the previous phase end (two-sided paired Wilcoxon p over seeds; with 5 seeds the smallest possible p is 0.0625).
+
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.1225\linewidth-2\tabcolsep}}
+\toprule
+\textbf{metric} & \textbf{init (ep 0)} & \textbf{after R (ep 200)} & \textbf{after L (ep 400)} & \textbf{after mix (ep 800)} & \textbf{$\Delta$ after R (p)} & \textbf{$\Delta$ after L (p)} & \textbf{$\Delta$ after mix (p)} \\
+\midrule
+\endhead
+beta & 1.000 $\pm$ 0.000 & 3.727 $\pm$ 1.414 & 1.527 $\pm$ 0.176 & 1.422 $\pm$ 0.701 & +2.727 (0.0625) & -\allowbreak{}2.200 (0.125) & -\allowbreak{}0.106 (0.812) \\
+L\_\allowbreak{}W & 7.981 $\pm$ 0.017 & 5.587 $\pm$ 0.157 & 5.510 $\pm$ 0.247 & 5.503 $\pm$ 0.256 & -\allowbreak{}2.394 (0.0625) & -\allowbreak{}0.076 (0.125) & -\allowbreak{}0.007 (1) \\
+within & 0.239 $\pm$ 0.002 & 0.376 $\pm$ 0.000 & 0.376 $\pm$ 0.000 & 0.376 $\pm$ 0.000 & +0.137 (0.0625) & -\allowbreak{}0.000 (0.625) & -\allowbreak{}0.000 (0.0625) \\
+C-\allowbreak{}$>$A & 0.397 $\pm$ 0.003 & 0.395 $\pm$ 0.008 & 0.395 $\pm$ 0.013 & 0.395 $\pm$ 0.020 & -\allowbreak{}0.001 (0.812) & -\allowbreak{}0.001 (0.812) & +0.000 (0.812) \\
+C-\allowbreak{}$>$L & 0.224 $\pm$ 0.003 & 0.225 $\pm$ 0.008 & 0.226 $\pm$ 0.013 & 0.226 $\pm$ 0.020 & +0.001 (0.812) & +0.001 (0.812) & -\allowbreak{}0.000 (0.812) \\
+A$<$-\allowbreak{}$>$A & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & +0.000 (nan) & +0.000 (nan) & +0.000 (nan) \\
+A$<$-\allowbreak{}$>$L & 0.034 $\pm$ 0.002 & 0.001 $\pm$ 0.000 & 0.001 $\pm$ 0.000 & 0.001 $\pm$ 0.000 & -\allowbreak{}0.033 (0.0625) & +0.000 (0.438) & -\allowbreak{}0.000 (0.812) \\
+L$<$-\allowbreak{}$>$L & 0.005 $\pm$ 0.001 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & -\allowbreak{}0.005 (0.0625) & +0.000 (nan) & -\allowbreak{}0.000 (nan) \\
+-\allowbreak{}$>$C & 0.101 $\pm$ 0.002 & 0.003 $\pm$ 0.000 & 0.003 $\pm$ 0.000 & 0.003 $\pm$ 0.000 & -\allowbreak{}0.099 (0.0625) & +0.000 (0.312) & -\allowbreak{}0.000 (0.812) \\
+persist\_\allowbreak{}C & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & 0.000 $\pm$ 0.000 & +0.000 (nan) & +0.000 (nan) & +0.000 (nan) \\
+persist\_\allowbreak{}L1 & 0.398 $\pm$ 0.033 & 0.989 $\pm$ 0.001 & 0.989 $\pm$ 0.001 & 0.989 $\pm$ 0.001 & +0.590 (0.0625) & -\allowbreak{}0.000 (1) & +0.000 (1) \\
+persist\_\allowbreak{}L2 & 0.405 $\pm$ 0.016 & 0.989 $\pm$ 0.001 & 0.989 $\pm$ 0.001 & 0.989 $\pm$ 0.001 & +0.584 (0.0625) & -\allowbreak{}0.000 (1) & +0.000 (1) \\
+persist\_\allowbreak{}A & 0.760 $\pm$ 0.009 & 0.991 $\pm$ 0.000 & 0.991 $\pm$ 0.000 & 0.991 $\pm$ 0.000 & +0.231 (0.0625) & -\allowbreak{}0.000 (0.312) & +0.000 (0.812) \\
+A\_\allowbreak{}LR & 0.379 $\pm$ 0.007 & 0.366 $\pm$ 0.083 & 0.361 $\pm$ 0.107 & 0.235 $\pm$ 0.088 & -\allowbreak{}0.014 (1) & -\allowbreak{}0.005 (0.625) & -\allowbreak{}0.126 (0.0625) \\
+A\_\allowbreak{}none & 0.265 $\pm$ 0.010 & 0.313 $\pm$ 0.136 & 0.317 $\pm$ 0.172 & 0.322 $\pm$ 0.177 & +0.048 (0.625) & +0.004 (0.625) & +0.005 (0.625) \\
+pref\_\allowbreak{}C-\allowbreak{} & -\allowbreak{}0.010 $\pm$ 0.025 & -\allowbreak{}0.004 $\pm$ 0.016 & -\allowbreak{}0.004 $\pm$ 0.016 & 0.231 $\pm$ 0.235 & +0.006 (0.625) & -\allowbreak{}0.001 (0.312) & +0.235 (0.0625) \\
+pref\_\allowbreak{}C+ & -\allowbreak{}0.036 $\pm$ 0.021 & -\allowbreak{}0.046 $\pm$ 0.034 & -\allowbreak{}0.121 $\pm$ 0.096 & -\allowbreak{}0.197 $\pm$ 0.115 & -\allowbreak{}0.010 (0.438) & -\allowbreak{}0.075 (0.312) & -\allowbreak{}0.076 (0.125) \\
+pref\_\allowbreak{}L1 & -\allowbreak{}0.027 $\pm$ 0.200 & -\allowbreak{}0.026 $\pm$ 0.203 & -\allowbreak{}0.028 $\pm$ 0.203 & -\allowbreak{}0.027 $\pm$ 0.203 & +0.000 (0.812) & -\allowbreak{}0.001 (0.125) & +0.001 (0.812) \\
+pref\_\allowbreak{}L2 & -\allowbreak{}0.062 $\pm$ 0.099 & -\allowbreak{}0.048 $\pm$ 0.056 & -\allowbreak{}0.049 $\pm$ 0.056 & -\allowbreak{}0.048 $\pm$ 0.055 & +0.015 (0.812) & -\allowbreak{}0.001 (0.0625) & +0.000 (0.812) \\
+D\_\allowbreak{}R & 7.726 $\pm$ 0.016 & 5.107 $\pm$ 0.128 & 5.048 $\pm$ 0.201 & 4.933 $\pm$ 0.241 & -\allowbreak{}2.619 (0.0625) & -\allowbreak{}0.059 (0.125) & -\allowbreak{}0.115 (0.312) \\
+p\_\allowbreak{}C-\allowbreak{}\_\allowbreak{}R & 0.252 $\pm$ 0.002 & 0.187 $\pm$ 0.000 & 0.187 $\pm$ 0.000 & 0.187 $\pm$ 0.000 & -\allowbreak{}0.064 (0.0625) & -\allowbreak{}0.000 (0.625) & +0.000 (0.625) \\
+p\_\allowbreak{}C+\_\allowbreak{}R & 0.080 $\pm$ 0.001 & 0.017 $\pm$ 0.000 & 0.017 $\pm$ 0.000 & 0.017 $\pm$ 0.000 & -\allowbreak{}0.063 (0.0625) & +0.000 (0.312) & +0.000 (0.188) \\
+p\_\allowbreak{}L1\_\allowbreak{}R & 0.087 $\pm$ 0.005 & 0.129 $\pm$ 0.021 & 0.129 $\pm$ 0.021 & 0.122 $\pm$ 0.025 & +0.042 (0.0625) & +0.000 (0.188) & -\allowbreak{}0.007 (0.312) \\
+p\_\allowbreak{}L2\_\allowbreak{}R & 0.089 $\pm$ 0.005 & 0.137 $\pm$ 0.018 & 0.137 $\pm$ 0.018 & 0.128 $\pm$ 0.020 & +0.048 (0.0625) & +0.000 (0.625) & -\allowbreak{}0.009 (0.312) \\
+p\_\allowbreak{}A-\allowbreak{}none\_\allowbreak{}R & 0.069 $\pm$ 0.001 & 0.152 $\pm$ 0.108 & 0.149 $\pm$ 0.141 & 0.126 $\pm$ 0.149 & +0.083 (0.188) & -\allowbreak{}0.003 (1) & -\allowbreak{}0.023 (0.312) \\
+p\_\allowbreak{}A-\allowbreak{}L\_\allowbreak{}R & 0.213 $\pm$ 0.006 & 0.196 $\pm$ 0.057 & 0.229 $\pm$ 0.108 & 0.148 $\pm$ 0.073 & -\allowbreak{}0.017 (1) & +0.033 (0.312) & -\allowbreak{}0.082 (0.0625) \\
+p\_\allowbreak{}A-\allowbreak{}R\_\allowbreak{}R & 0.209 $\pm$ 0.005 & 0.182 $\pm$ 0.054 & 0.151 $\pm$ 0.072 & 0.271 $\pm$ 0.136 & -\allowbreak{}0.028 (0.312) & -\allowbreak{}0.030 (0.125) & +0.120 (0.125) \\
+Pnone\_\allowbreak{}R & 0.140 $\pm$ 0.004 & 0.391 $\pm$ 0.257 & 0.337 $\pm$ 0.379 & 0.286 $\pm$ 0.406 & +0.250 (0.125) & -\allowbreak{}0.053 (0.625) & -\allowbreak{}0.051 (0.438) \\
+PL\_\allowbreak{}R & 0.434 $\pm$ 0.010 & 0.359 $\pm$ 0.141 & 0.418 $\pm$ 0.247 & 0.234 $\pm$ 0.167 & -\allowbreak{}0.075 (0.312) & +0.059 (1) & -\allowbreak{}0.184 (0.0625) \\
+PR\_\allowbreak{}R & 0.426 $\pm$ 0.009 & 0.251 $\pm$ 0.144 & 0.245 $\pm$ 0.202 & 0.480 $\pm$ 0.304 & -\allowbreak{}0.175 (0.125) & -\allowbreak{}0.006 (1) & +0.236 (0.125) \\
+D\_\allowbreak{}L & 7.728 $\pm$ 0.019 & 5.128 $\pm$ 0.057 & 5.056 $\pm$ 0.187 & 5.074 $\pm$ 0.216 & -\allowbreak{}2.600 (0.0625) & -\allowbreak{}0.073 (0.312) & +0.019 (0.812) \\
+p\_\allowbreak{}C-\allowbreak{}\_\allowbreak{}L & 0.082 $\pm$ 0.002 & 0.017 $\pm$ 0.000 & 0.017 $\pm$ 0.000 & 0.017 $\pm$ 0.000 & -\allowbreak{}0.064 (0.0625) & -\allowbreak{}0.000 (0.438) & +0.000 (0.438) \\
+p\_\allowbreak{}C+\_\allowbreak{}L & 0.251 $\pm$ 0.001 & 0.187 $\pm$ 0.000 & 0.187 $\pm$ 0.000 & 0.187 $\pm$ 0.000 & -\allowbreak{}0.063 (0.0625) & +0.000 (0.438) & +0.000 (0.0625) \\
+p\_\allowbreak{}L1\_\allowbreak{}L & 0.088 $\pm$ 0.006 & 0.151 $\pm$ 0.010 & 0.152 $\pm$ 0.016 & 0.151 $\pm$ 0.023 & +0.063 (0.0625) & +0.001 (1) & -\allowbreak{}0.001 (0.812) \\
+p\_\allowbreak{}L2\_\allowbreak{}L & 0.089 $\pm$ 0.004 & 0.157 $\pm$ 0.013 & 0.159 $\pm$ 0.016 & 0.155 $\pm$ 0.022 & +0.069 (0.0625) & +0.002 (1) & -\allowbreak{}0.004 (0.812) \\
+p\_\allowbreak{}A-\allowbreak{}none\_\allowbreak{}L & 0.069 $\pm$ 0.002 & 0.183 $\pm$ 0.101 & 0.171 $\pm$ 0.123 & 0.130 $\pm$ 0.127 & +0.114 (0.125) & -\allowbreak{}0.013 (1) & -\allowbreak{}0.040 (0.188) \\
+p\_\allowbreak{}A-\allowbreak{}L\_\allowbreak{}L & 0.214 $\pm$ 0.007 & 0.158 $\pm$ 0.046 & 0.202 $\pm$ 0.108 & 0.235 $\pm$ 0.120 & -\allowbreak{}0.056 (0.125) & +0.044 (0.625) & +0.033 (0.125) \\
+p\_\allowbreak{}A-\allowbreak{}R\_\allowbreak{}L & 0.208 $\pm$ 0.004 & 0.146 $\pm$ 0.043 & 0.112 $\pm$ 0.071 & 0.124 $\pm$ 0.058 & -\allowbreak{}0.062 (0.125) & -\allowbreak{}0.035 (0.125) & +0.012 (0.625) \\
+Pnone\_\allowbreak{}L & 0.141 $\pm$ 0.004 & 0.641 $\pm$ 0.366 & 0.438 $\pm$ 0.379 & 0.324 $\pm$ 0.397 & +0.500 (0.125) & -\allowbreak{}0.203 (0.312) & -\allowbreak{}0.115 (0.312) \\
+PL\_\allowbreak{}L & 0.435 $\pm$ 0.011 & 0.206 $\pm$ 0.195 & 0.387 $\pm$ 0.280 & 0.454 $\pm$ 0.280 & -\allowbreak{}0.229 (0.125) & +0.181 (0.312) & +0.068 (0.625) \\
+PR\_\allowbreak{}L & 0.424 $\pm$ 0.010 & 0.153 $\pm$ 0.172 & 0.175 $\pm$ 0.190 & 0.222 $\pm$ 0.150 & -\allowbreak{}0.271 (0.125) & +0.022 (0.625) & +0.047 (0.438) \\
+D\_\allowbreak{}all & 7.727 $\pm$ 0.017 & 5.115 $\pm$ 0.088 & 5.050 $\pm$ 0.189 & 4.999 $\pm$ 0.210 & -\allowbreak{}2.613 (0.0625) & -\allowbreak{}0.065 (0.312) & -\allowbreak{}0.050 (0.438) \\
+p\_\allowbreak{}C-\allowbreak{}\_\allowbreak{}all & 0.167 $\pm$ 0.002 & 0.102 $\pm$ 0.000 & 0.102 $\pm$ 0.000 & 0.102 $\pm$ 0.000 & -\allowbreak{}0.064 (0.0625) & -\allowbreak{}0.000 (0.625) & +0.000 (0.438) \\
+p\_\allowbreak{}C+\_\allowbreak{}all & 0.166 $\pm$ 0.001 & 0.102 $\pm$ 0.000 & 0.102 $\pm$ 0.000 & 0.102 $\pm$ 0.000 & -\allowbreak{}0.063 (0.0625) & +0.000 (0.312) & +0.000 (0.0625) \\
+p\_\allowbreak{}L1\_\allowbreak{}all & 0.087 $\pm$ 0.005 & 0.138 $\pm$ 0.009 & 0.139 $\pm$ 0.014 & 0.135 $\pm$ 0.022 & +0.051 (0.0625) & +0.001 (1) & -\allowbreak{}0.004 (0.812) \\
+p\_\allowbreak{}L2\_\allowbreak{}all & 0.089 $\pm$ 0.004 & 0.146 $\pm$ 0.013 & 0.147 $\pm$ 0.018 & 0.140 $\pm$ 0.021 & +0.057 (0.0625) & +0.001 (1) & -\allowbreak{}0.006 (0.625) \\
+p\_\allowbreak{}A-\allowbreak{}none\_\allowbreak{}all & 0.069 $\pm$ 0.002 & 0.169 $\pm$ 0.103 & 0.161 $\pm$ 0.131 & 0.129 $\pm$ 0.137 & +0.100 (0.125) & -\allowbreak{}0.008 (1) & -\allowbreak{}0.032 (0.312) \\
+p\_\allowbreak{}A-\allowbreak{}L\_\allowbreak{}all & 0.214 $\pm$ 0.006 & 0.178 $\pm$ 0.049 & 0.217 $\pm$ 0.107 & 0.192 $\pm$ 0.085 & -\allowbreak{}0.036 (0.188) & +0.039 (0.438) & -\allowbreak{}0.025 (0.188) \\
+p\_\allowbreak{}A-\allowbreak{}R\_\allowbreak{}all & 0.209 $\pm$ 0.005 & 0.165 $\pm$ 0.047 & 0.132 $\pm$ 0.071 & 0.199 $\pm$ 0.092 & -\allowbreak{}0.044 (0.125) & -\allowbreak{}0.033 (0.125) & +0.067 (0.125) \\
+Pnone\_\allowbreak{}all & 0.141 $\pm$ 0.004 & 0.514 $\pm$ 0.289 & 0.389 $\pm$ 0.374 & 0.305 $\pm$ 0.401 & +0.373 (0.125) & -\allowbreak{}0.125 (0.625) & -\allowbreak{}0.084 (0.312) \\
+PL\_\allowbreak{}all & 0.434 $\pm$ 0.010 & 0.284 $\pm$ 0.147 & 0.402 $\pm$ 0.257 & 0.345 $\pm$ 0.197 & -\allowbreak{}0.151 (0.125) & +0.118 (0.438) & -\allowbreak{}0.057 (0.125) \\
+PR\_\allowbreak{}all & 0.425 $\pm$ 0.009 & 0.202 $\pm$ 0.151 & 0.209 $\pm$ 0.194 & 0.350 $\pm$ 0.213 & -\allowbreak{}0.222 (0.125) & +0.007 (0.812) & +0.141 (0.312) \\
+\bottomrule
+\end{longtable}}
+\paragraph*{Frozen tests}
+Plasticity off, 50 episodes per seed, with the tested condition's readout; per-seed means, then mean $\pm$ sd over seeds. act\_*: fraction of steps with no push / a left push / a right push; p\_*: mean walk visit shares over the visited frames.
+
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr 0.0467\linewidth-2\tabcolsep}}
+\toprule
+\textbf{network} & \textbf{condition} & \textbf{ret} & \textbf{length} & \textbf{in\_\allowbreak{}band} & \textbf{abs\_\allowbreak{}theta\_\allowbreak{}deg} & \textbf{act\_\allowbreak{}none} & \textbf{act\_\allowbreak{}L} & \textbf{act\_\allowbreak{}R} & \textbf{p\_\allowbreak{}C(theta$<$0)} & \textbf{p\_\allowbreak{}C(theta$>$0)} & \textbf{p\_\allowbreak{}L1} & \textbf{p\_\allowbreak{}L2} & \textbf{p\_\allowbreak{}A none} & \textbf{p\_\allowbreak{}A L weak} & \textbf{p\_\allowbreak{}A L med} & \textbf{p\_\allowbreak{}A L strong} & \textbf{p\_\allowbreak{}A R weak} & \textbf{p\_\allowbreak{}A R med} & \textbf{p\_\allowbreak{}A R strong} & \textbf{D\_\allowbreak{}visited} \\
+\midrule
+\endhead
+ep 200 (R) & L & -\allowbreak{}0.074 $\pm$ 0.085 & 13.080 $\pm$ 0.538 & 0.000 $\pm$ 0.000 & 74.943 $\pm$ 0.774 & 0.693 $\pm$ 0.404 & 0.161 $\pm$ 0.222 & 0.145 $\pm$ 0.182 & 0.002 $\pm$ 0.000 & 0.202 $\pm$ 0.000 & 0.152 $\pm$ 0.019 & 0.154 $\pm$ 0.009 & 0.168 $\pm$ 0.098 & 0.069 $\pm$ 0.027 & 0.053 $\pm$ 0.027 & 0.044 $\pm$ 0.012 & 0.070 $\pm$ 0.027 & 0.047 $\pm$ 0.022 & 0.038 $\pm$ 0.010 & 5.201 $\pm$ 0.102 \\
+ep 200 (R) & mix & -\allowbreak{}0.245 $\pm$ 0.126 & 12.100 $\pm$ 1.117 & 0.000 $\pm$ 0.000 & 75.205 $\pm$ 1.068 & 0.456 $\pm$ 0.271 & 0.324 $\pm$ 0.144 & 0.220 $\pm$ 0.145 & 0.113 $\pm$ 0.004 & 0.092 $\pm$ 0.004 & 0.140 $\pm$ 0.008 & 0.149 $\pm$ 0.016 & 0.147 $\pm$ 0.114 & 0.056 $\pm$ 0.020 & 0.040 $\pm$ 0.019 & 0.092 $\pm$ 0.043 & 0.055 $\pm$ 0.020 & 0.037 $\pm$ 0.015 & 0.080 $\pm$ 0.039 & 5.163 $\pm$ 0.167 \\
+ep 400 (L) & mix & -\allowbreak{}0.284 $\pm$ 0.196 & 14.024 $\pm$ 2.807 & 0.000 $\pm$ 0.000 & 74.627 $\pm$ 1.040 & 0.364 $\pm$ 0.392 & 0.417 $\pm$ 0.282 & 0.219 $\pm$ 0.216 & 0.098 $\pm$ 0.001 & 0.107 $\pm$ 0.000 & 0.141 $\pm$ 0.021 & 0.152 $\pm$ 0.028 & 0.145 $\pm$ 0.138 & 0.086 $\pm$ 0.080 & 0.051 $\pm$ 0.038 & 0.088 $\pm$ 0.049 & 0.032 $\pm$ 0.023 & 0.028 $\pm$ 0.020 & 0.071 $\pm$ 0.053 & 5.038 $\pm$ 0.292 \\
+\bottomrule
+\end{longtable}}

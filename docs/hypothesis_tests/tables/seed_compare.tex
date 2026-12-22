@@ -1,0 +1,106 @@
+\paragraph*{Same seed (S) vs.\ fresh seed (S2), per condition.} Mean $\pm$ sd over 5 seeds at episode 1000; $p$: two-sided Mann--Whitney S vs.\ S2. dist src / own start: $L/A$ block-table distance from the source (episode 1500) / from the run's own episode 0. corr src / own start: correlation of the $L/A$ within-community synapse weights with the source / with the run's own episode 0 (S2 vs.\ source: on the synapses both networks have). auc, final: mean training return over all / the last 100 episodes; frozen: frozen-test return.
+{\tiny\setlength{\tabcolsep}{2pt}
+\begin{longtable}{llllllllll}
+\toprule
+condition & arm & dist src & dist own start & corr src & corr own start & $L_W$ & auc & final & frozen \\
+\midrule
+\endhead
+CartPole long, dense & S & 0.000141 $\pm$ 7.14e-05 & 0.6 $\pm$ 0.0465 & 1 $\pm$ 9.51e-08 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0117 & 450 $\pm$ 19 & 491 $\pm$ 0.702 & 487 $\pm$ 6.62 \\
+CartPole long, dense & S2 & 0.000849 $\pm$ 7.05e-05 & 0.6 $\pm$ 0.0257 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00845 & 441 $\pm$ 11.2 & 491 $\pm$ 0.687 & 483 $\pm$ 8.42 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 1 & 0.31 & 1 & 0.42 \\ \addlinespace
+CartPole long, sparse & S & 0.000116 $\pm$ 4.99e-05 & 0.6 $\pm$ 0.0465 & 1 $\pm$ 9.14e-08 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0125 & -0.945 $\pm$ 0.0242 & -0.95 $\pm$ 0.039 & -0.916 $\pm$ 0.168 \\
+CartPole long, sparse & S2 & 0.000818 $\pm$ 2.6e-05 & 0.6 $\pm$ 0.0257 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00823 & -0.941 $\pm$ 0.0197 & -0.93 $\pm$ 0.0807 & -0.94 $\pm$ 0.0738 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 0.84 & 1 & 1 & 0.8 \\ \addlinespace
+CartPole stones, dense & S & 0.00027 $\pm$ 0.000116 & 0.6 $\pm$ 0.0464 & 1 $\pm$ 2.29e-07 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0131 & 188 $\pm$ 5.75 & 216 $\pm$ 12.3 & 160 $\pm$ 60.3 \\
+CartPole stones, dense & S2 & 0.000837 $\pm$ 0.000117 & 0.6 $\pm$ 0.0258 & -0.0268 $\pm$ 0.0581 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00801 & 188 $\pm$ 4.09 & 229 $\pm$ 24.7 & 206 $\pm$ 48.7 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 1 & 0.84 & 0.42 & 0.31 \\ \addlinespace
+CartPole stones, sparse & S & 0.00024 $\pm$ 0.000133 & 0.601 $\pm$ 0.0466 & 1 $\pm$ 4.16e-07 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0125 & -0.964 $\pm$ 0.00367 & -0.962 $\pm$ 0.0214 & -0.948 $\pm$ 0.0531 \\
+CartPole stones, sparse & S2 & 0.000816 $\pm$ 3.97e-05 & 0.6 $\pm$ 0.0258 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00777 & -0.959 $\pm$ 0.00518 & -0.966 $\pm$ 0.0102 & -0.956 $\pm$ 0.0265 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 0.84 & 0.2 & 0.92 & 1 \\ \addlinespace
+Stick, dense & S & 8.99e-05 $\pm$ 5.94e-05 & 0.6 $\pm$ 0.0464 & 1 $\pm$ 6.78e-08 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0122 & 312 $\pm$ 15.6 & 323 $\pm$ 68.2 & 348 $\pm$ 45.7 \\
+Stick, dense & S2 & 0.000788 $\pm$ 3.05e-05 & 0.6 $\pm$ 0.0257 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00813 & 317 $\pm$ 7.67 & 344 $\pm$ 26.5 & 341 $\pm$ 73 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 1 & 0.84 & 0.69 & 1 \\ \addlinespace
+Stick, sparse & S & 0.000226 $\pm$ 0.00016 & 0.6 $\pm$ 0.0464 & 1 $\pm$ 3.96e-07 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0112 & -0.586 $\pm$ 0.0118 & -0.55 $\pm$ 0.0469 & -0.584 $\pm$ 0.146 \\
+Stick, sparse & S2 & 0.000919 $\pm$ 0.000118 & 0.6 $\pm$ 0.0259 & -0.0267 $\pm$ 0.0581 & 0.79 $\pm$ 0.0213 & 4.26 $\pm$ 0.00847 & -0.597 $\pm$ 0.00722 & -0.614 $\pm$ 0.0233 & -0.46 $\pm$ 0.112 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 0.84 & 0.25 & 0.02 & 0.21 \\ \addlinespace
+Pendulum, dense & S & 8.55e-05 $\pm$ 3.97e-05 & 0.6 $\pm$ 0.0464 & 1 $\pm$ 3.13e-08 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0122 & -29.6 $\pm$ 1.66 & -14.9 $\pm$ 3.04 & -13.5 $\pm$ 1.99 \\
+Pendulum, dense & S2 & 0.000781 $\pm$ 5.82e-05 & 0.6 $\pm$ 0.0257 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00757 & -30.2 $\pm$ 4.06 & -17.2 $\pm$ 7.26 & -17.5 $\pm$ 9.8 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 1 & 0.42 & 0.84 & 0.84 \\ \addlinespace
+Acrobot, dense & S & 0.000234 $\pm$ 4.53e-05 & 0.601 $\pm$ 0.0464 & 0.996 $\pm$ 0.00826 & 0.773 $\pm$ 0.0817 & 4.26 $\pm$ 0.00905 & -492 $\pm$ 0.822 & -493 $\pm$ 0.375 & -493 $\pm$ 0.491 \\
+Acrobot, dense & S2 & 0.000736 $\pm$ 6.81e-05 & 0.6 $\pm$ 0.0258 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00852 & -492 $\pm$ 0.46 & -494 $\pm$ 0.174 & -494 $\pm$ 0.311 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 0.84 & 0.69 & 0.15 & 0.095 \\ \addlinespace
+MountainCar, dense & S & 9.45e-05 $\pm$ 6.33e-05 & 0.6 $\pm$ 0.0465 & 1 $\pm$ 6.55e-08 & 0.775 $\pm$ 0.083 & 4.26 $\pm$ 0.0115 & 0.991 $\pm$ 0.000428 & 0.991 $\pm$ 0.000709 & 0.993 $\pm$ 0.000665 \\
+MountainCar, dense & S2 & 0.000789 $\pm$ 4.8e-05 & 0.6 $\pm$ 0.0258 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00835 & 0.991 $\pm$ 0.00018 & 0.992 $\pm$ 0.000711 & 0.991 $\pm$ 0.00104 \\
+ & $p$ & 0.0079 & 1 & 0.0079 & 0.55 & 0.84 & 0.31 & 0.42 & 0.15 \\ \addlinespace
+\bottomrule
+\end{longtable}}
+
+\paragraph*{Pooled over the 9 conditions (45 runs per arm).} $p$: Mann--Whitney vs.\ S2; T and Tst for reference.
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllllll}
+\toprule
+arm & dist src & dist own start & corr src & corr own start & $L_W$ & auc & final & frozen \\
+\midrule
+\endhead
+T & 0.000134 $\pm$ 9.42e-05 & 0.000134 $\pm$ 9.42e-05 & 1 $\pm$ 2.68e-07 & 1 $\pm$ 2.68e-07 & 4.26 $\pm$ 0.0125 & 50.5 $\pm$ 253 & 59.4 $\pm$ 262 & 64.5 $\pm$ 268 \\
+\quad $p$ vs.\ S2 & 3e-16 & 3e-16 & 3e-16 & 3e-16 & 0.67 & 0.96 & 0.94 & 0.96 \\
+Tst & 0.000137 $\pm$ 0.00012 & 0.000665 $\pm$ 8.41e-05 & 0.561 $\pm$ 0.0873 & 1 $\pm$ 3.88e-07 & 4.26 $\pm$ 0.00877 & 48.5 $\pm$ 250 & 57.1 $\pm$ 261 & 61.8 $\pm$ 264 \\
+\quad $p$ vs.\ S2 & 3e-16 & 3e-16 & 3e-16 & 3e-16 & 0.042 & 0.98 & 0.71 & 0.97 \\
+S & 0.000166 $\pm$ 0.000116 & 0.6 $\pm$ 0.0465 & 1 $\pm$ 0.00304 & 0.775 $\pm$ 0.0829 & 4.26 $\pm$ 0.0119 & 47.5 $\pm$ 249 & 57.9 $\pm$ 261 & 54.1 $\pm$ 260 \\
+\quad $p$ vs.\ S2 & 3e-16 & 0.75 & 3e-16 & 0.022 & 0.62 & 1 & 0.89 & 0.98 \\
+S2 & 0.000815 $\pm$ 8.65e-05 & 0.6 $\pm$ 0.0258 & -0.0268 $\pm$ 0.0582 & 0.79 $\pm$ 0.0214 & 4.26 $\pm$ 0.00822 & 46.9 $\pm$ 248 & 61.3 $\pm$ 263 & 57.5 $\pm$ 261 \\
+\bottomrule
+\end{longtable}}
+
+\paragraph*{Starting points.} Mean $\pm$ sd over the 45 runs per arm.\par\smallskip
+\noindent{\footnotesize
+\begin{tabular}{p{0.55\linewidth}ll}
+\toprule
+measure & S (same seed) & S2 (fresh seed) \\
+\midrule
+S, S2: block distance start $\to$ source end & 0.388 $\pm$ 0.0197 & 0.389 $\pm$ 0.0103 \\
+S, S2: within-community corr.\ start vs.\ source end & 0.775 $\pm$ 0.083 & -0.022 $\pm$ 0.0537 \\
+S, S2: share of the run's synapses the source also has & 1 $\pm$ 0 & 0.307 $\pm$ 0.00913 \\
+S2 end vs.\ S end: block distance (same condition and seed index) & -- & 0.000811 $\pm$ 9.8e-05 \\
+\bottomrule
+\end{tabular}}\par
+
+\paragraph*{Mean block tables.} $B[\text{to},\text{from}]$ = mean over the \emph{from} community's neurons of the outgoing weight they send to the \emph{to} community; mean over 5 seeds (source) or 45 runs (S, S2).
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllllll}
+\toprule
+network & to $\backslash$ from & C & L1 & L2 & A1 & A2 \\
+\midrule
+\endhead
+source, ep 0 (= S start) & C & 0.0000 & 0.1662 & 0.1517 & 0.1682 & 0.1399 \\
+ & L1 & 0.2564 & 0.6245 & 0.0694 & 0.0795 & 0.0612 \\
+ & L2 & 0.2414 & 0.0847 & 0.6383 & 0.0625 & 0.0662 \\
+ & A1 & 0.2470 & 0.0687 & 0.0739 & 0.6086 & 0.0769 \\
+ & A2 & 0.2552 & 0.0559 & 0.0667 & 0.0813 & 0.6558 \\
+\addlinespace
+source, ep 1500 & C & 0.0000 & 0.0020 & 0.0018 & 0.0019 & 0.0017 \\
+ & L1 & 0.2879 & 0.9962 & 0.0009 & 0.0009 & 0.0007 \\
+ & L2 & 0.2698 & 0.0010 & 0.9963 & 0.0007 & 0.0008 \\
+ & A1 & 0.2210 & 0.0008 & 0.0009 & 0.9962 & 0.0010 \\
+ & A2 & 0.2213 & 0.0007 & 0.0008 & 0.0009 & 0.9965 \\
+\addlinespace
+S end & C & 0.0000 & 0.0020 & 0.0018 & 0.0019 & 0.0018 \\
+ & L1 & 0.2705 & 0.9962 & 0.0009 & 0.0009 & 0.0007 \\
+ & L2 & 0.2533 & 0.0010 & 0.9963 & 0.0007 & 0.0008 \\
+ & A1 & 0.2254 & 0.0008 & 0.0009 & 0.9962 & 0.0010 \\
+ & A2 & 0.2510 & 0.0007 & 0.0008 & 0.0010 & 0.9964 \\
+\addlinespace
+S2 start & C & 0.0000 & 0.1445 & 0.1600 & 0.1349 & 0.1653 \\
+ & L1 & 0.2440 & 0.6257 & 0.0864 & 0.0693 & 0.0860 \\
+ & L2 & 0.2568 & 0.0923 & 0.6151 & 0.0714 & 0.0708 \\
+ & A1 & 0.2452 & 0.0710 & 0.0704 & 0.6687 & 0.0595 \\
+ & A2 & 0.2540 & 0.0666 & 0.0681 & 0.0557 & 0.6184 \\
+\addlinespace
+S2 end & C & 0.0000 & 0.0018 & 0.0019 & 0.0016 & 0.0021 \\
+ & L1 & 0.2544 & 0.9962 & 0.0010 & 0.0008 & 0.0011 \\
+ & L2 & 0.2711 & 0.0010 & 0.9961 & 0.0009 & 0.0008 \\
+ & A1 & 0.2789 & 0.0009 & 0.0009 & 0.9968 & 0.0008 \\
+ & A2 & 0.1957 & 0.0008 & 0.0008 & 0.0007 & 0.9960 \\
+\addlinespace
+\bottomrule
+\end{longtable}}

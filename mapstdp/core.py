@@ -12,13 +12,19 @@ import numpy as np
 def build_network(sizes=(16, 16, 16, 16, 16), roles="CLLAA", p_same=0.5, p_cc=0.1,
                   p_route=0.3, p_cross=0.05, seed=0):
     """SBM: dense within modules, sparse controller recurrence, controller->L/A routing links.
-    Returns W (columns normalised to d_j = 1), module labels m, role per module, synapse mask."""
+    Returns W (columns normalised to d_j = 1), module labels m, role per module, synapse mask. p_route: one probability
+    for every controller -> L / A pair, or a dict {target role: probability} (e.g. {"L": 0.6, "A": 0.0}; roles left out
+    keep 0.3); the rng draws are the same either way."""
     rng = np.random.default_rng(seed)
     m = np.repeat(np.arange(len(sizes)), sizes)
     roles = np.array(list(roles))
     P = np.full((len(sizes),) * 2, float(p_cross))
     np.fill_diagonal(P, p_same)
-    P[route_pairs(roles)] = p_route
+    if isinstance(p_route, dict):
+        for r in ("L", "A"):
+            P[(roles == "C")[None, :] & (roles == r)[:, None]] = p_route.get(r, 0.3)
+    else:
+        P[route_pairs(roles)] = p_route
     c = int(np.flatnonzero(roles == "C")[0])
     P[c, c] = p_cc
     mask = rng.random((len(m),) * 2) < P[m][:, m]
@@ -31,6 +37,15 @@ def build_network(sizes=(16, 16, 16, 16, 16), roles="CLLAA", p_same=0.5, p_cc=0.
 def route_pairs(roles):
     """K x K bool table [b, a]: a is the controller and b is a latent or action module (Eq. 4a)."""
     return (roles == "C")[None, :] & np.isin(roles, ["A", "L"])[:, None]
+
+
+def exempt_pairs(roles, routing="exempt"):
+    """K x K bool table [b, a] of the pairs the map term leaves alone: the routing pairs, plus latent -> action pairs
+    (a in L, b in A) for routing='exempt_LA'."""
+    ex = route_pairs(roles)
+    if routing == "exempt_LA":
+        ex = ex | ((roles == "L")[None, :] & (roles == "A")[:, None])
+    return ex
 
 
 def stimulus(o, m, roles, width=0.1):
@@ -137,11 +152,14 @@ def mstar(p, q, clip=20.0):
 
 def modulator(p, q, roles, clip=20.0, routing="none", mu=0.0):
     """K x K table g[b, a] = M*_a I[b != a] (Eq. 6). routing: 'none' | 'exempt' (g = 0 on routing
-    pairs) | 'dual' (subtract mu on routing pairs, Eq. 4a). 'exempt' is the agent's default
+    pairs) | 'exempt_LA' (also g = 0 on latent -> action pairs; the initialisation prelim test's no-C -> A variant,
+    where L -> A is A's only input) | 'dual' (subtract mu on routing pairs, Eq. 4a). 'exempt' is the agent's default
     (m2.Config, derivation §4.5); 'dual' is an m1-only ablation."""
     g = mstar(p, q, clip)[None, :] * (1 - np.eye(len(p)))
     if routing == "exempt":
         g[route_pairs(roles)] = 0.0
+    elif routing == "exempt_LA":
+        g[exempt_pairs(roles, routing)] = 0.0
     elif routing == "dual":
         g[route_pairs(roles)] -= mu
     return g
